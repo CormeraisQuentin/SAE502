@@ -121,45 +121,45 @@ Plusieurs contraintes doivent être prises en compte :
 
 ## 6. SYNTHESE DES REPONSES DU PRODUCT OWNER
 
-Budget estimé :
+**Budget estimé :**
 
 Environ 40 000 € d’investissement, hors temps de travail de l’équipe interne. Trois scénarios doivent être comparés : 20 000 €, 40 000 € et 60 000 €. Le budget définitif sera arbitré en fonction des propositions.
 
-Priorités principales :
+**Priorités principales :**
 
 - Assurer la disponibilité de l’ERP Odoo et des scanners.
 - Éviter les pertes de données en cas de panne.
 - Renforcer la sécurité afin de rassurer le client grand compte et l’assureur.
 
-Services critiques :
+**Services critiques :**
 
 - ERP Odoo.
 - Scanners mobiles.
 - Wi-Fi de l’entrepôt.
 - Échanges de fichiers avec les transporteurs.
 
-Contraintes de disponibilité :
+**Contraintes de disponibilité :**
 
 L’entreprise peut fonctionner en mode dégradé sur papier pendant une demi-journée au maximum. Les interruptions en semaine pendant les heures d’activité sont interdites. Les interventions doivent être planifiées de préférence la nuit ou le week-end.
 
 Les délais précis de reprise des services et la quantité maximale de données pouvant être perdue restent à définir.
 
-Perspectives d'évolution :
+**Perspectives d'évolution :**
 
 Ouverture du site de Rennes dans environ six mois et hausse d’activité estimée entre 20 et 30 % sur deux ans. L’infrastructure doit pouvoir évoluer sans nécessiter une refonte complète.
 
-Orientation Cloud :
+**Orientation Cloud :**
 
 L’hébergement externe est envisageable si son intérêt est démontré, si les coûts restent raisonnables et si la solution est maîtrisée. Il faut garantir le fonctionnement des scanners en cas de coupure Internet, notamment à Lorient, et éviter la dépendance à un seul prestataire.
 
-Attentes pour la fin du semestre :
+**Attentes pour la fin du semestre :**
 
 - Une analyse des risques claire.
 - Un plan d’action priorisé et chiffré.
 - Une démonstration des premières améliorations.
 - Des éléments de réponse au questionnaire de sécurité du client grand compte.
 
-Contraintes particulières :
+**Contraintes particulières :**
 
 - Aucune coupure en semaine pendant les heures d’activité.
 - Interventions privilégiées la nuit ou le week-end.
@@ -167,7 +167,7 @@ Contraintes particulières :
 - Budget limité.
 - Calendrier du client grand compte susceptible d’évoluer.
 
-Points restant à clarifier :
+**Points restant à clarifier :**
 
 - Les délais de reprise acceptables pour chaque service critique.
 - La quantité maximale de données pouvant être perdue après un incident.
