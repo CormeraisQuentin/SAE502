@@ -1,4 +1,4 @@
-# Première lecture du projet - KerLogis
+# Analyse de la demande - KerLogis
 
 Projet : Analyse de risques et maquette d'infrastructure
 Entreprise : KerLogis
