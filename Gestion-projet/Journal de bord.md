@@ -28,3 +28,22 @@ Auteur : **Kylian**
   - Administrateur informatique et déploiement
 - Envoie des questions à poser au Product Owner pour clarifier les besoins et les priorités du client
 - Réflexion sur les premières tâches à intégrer au tableau Kanban
+
+## Séance 3 - 29/11/2026
+
+### Travail réalisé
+
+Auteur : **Esteban**
+
+#### Travaux réalisés
+
+- Réception et analyse de la réponse de Mr Menguy, représentant le Product Owner de KerLogis
+- Intégration des précisions du PO dans analyse demande.md et questions po.md
+- Création de exigences et contraintes.md afin de formaliser les besoins, les priorités métier et les contraintes du client
+- Prise en compte des budgets communiqués par le PO :
+  - Budget indicatif de 40 000 € HT, avec comparaison attendue à 20 000 €, 40 000 € et 60 000 €.
+  - Priorité à la disponibilité de l'ERP, des scanners et du Wi-Fi logistique.
+  - Importance de la sauvegarde et de la restauration des données.
+  - Prise en compte de l'ouverture du site de Rennes dans la conception.
+  - Possibilité d'étudier le cloud, sous réserve de maîtriser les coûts, la dépendance à Internet et la localisation des données.
+- Mise à jour du suivi des tâches sur GitHub Projects.
