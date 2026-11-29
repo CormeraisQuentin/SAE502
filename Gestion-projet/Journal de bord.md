@@ -46,4 +46,4 @@ Auteur : **Esteban**
   - Importance de la sauvegarde et de la restauration des données.
   - Prise en compte de l'ouverture du site de Rennes dans la conception.
   - Possibilité d'étudier le cloud, sous réserve de maîtriser les coûts, la dépendance à Internet et la localisation des données.
-- Mise à jour du suivi des tâches sur GitHub Projects.
+- Mise à jour du suivi des tâches sur GitHub Projects
