@@ -38,7 +38,7 @@ Auteur : **Esteban**
 #### Travaux réalisés
 
 - Réception et analyse de la réponse de Mr Menguy, représentant le Product Owner de KerLogis
-- Intégration des précisions du PO dans analyse demande.md et questions po.md
+- Intégration des précisions du PO dans analyse demande.md et questions réponse.md
 - Création de exigences et contraintes.md afin de formaliser les besoins, les priorités métier et les contraintes du client
 - Prise en compte des budgets communiqués par le PO :
   - Budget indicatif de 40 000 € HT, avec comparaison attendue à 20 000 €, 40 000 € et 60 000 €.
