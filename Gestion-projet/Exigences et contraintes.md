@@ -107,9 +107,3 @@ Les points suivants devront être précisés avec le PO ou les interlocuteurs co
 | Exigences précises relatives à la localisation et à l'hébergement des données. | Comparer les solutions d'hébergement possibles. |
 | Date exacte d'ouverture du site de Rennes et besoins techniques associés. | Affiner les besoins d'évolution de l'infrastructure. |
 | Exigences de disponibilité applicables aux échanges de fichiers avec les transporteurs. | Préciser les besoins de continuité de ce service. |
-
-## Conclusion
-
-Ce document constitue une première formalisation des exigences et contraintes du projet KerLogis. Il s'appuie sur les informations recueillies auprès du PO, tout en identifiant les éléments qui restent à préciser.
-
-Il servira de base à l'analyse des risques, à la définition des priorités et à la comparaison des solutions techniques. Les choix d'architecture et les objectifs chiffrés de continuité seront affinés à mesure que les informations complémentaires seront obtenues.
