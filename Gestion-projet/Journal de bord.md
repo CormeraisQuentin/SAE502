@@ -47,3 +47,17 @@ Auteur : **Esteban**
   - Prise en compte de l'ouverture du site de Rennes dans la conception.
   - Possibilité d'étudier le cloud, sous réserve de maîtriser les coûts, la dépendance à Internet et la localisation des données.
 - Mise à jour du suivi des tâches sur GitHub Projects
+
+## Séance 4 - 30/11/2026
+
+### Travail réalisé
+
+Auteur : **Quentin**
+
+#### Travaux réalisés
+
+- Daily avec le PO (Mr Menguy), explication des réalisation et de ce qu'il reste à faire.
+- Ajout de description de tâches sur le Kanban
+- Réalisation du product backlog et du user-story mapping.
+- Réalisation de la "Définition of Done".
+- Mise à jour des tâches sur GitHub Projects
