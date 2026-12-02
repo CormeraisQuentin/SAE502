@@ -2,225 +2,109 @@
 
 ## 1. Objectif du projet
 
-Analyser les risques de l’infrastructure informatique de KerLogis et concevoir une solution d’infrastructure modernisée, fiable et sécurisée. Elle sera validée par une maquette, afin de répondre aux besoins métier actuels et d’anticiper l’évolution de l’entreprise.
+Analyser les risques de l'infrastructure informatique de KerLogis et concevoir une solution d'infrastructure modernisée, fiable, exploitable et sécurisée. Cette solution sera validée via une maquette fonctionnelle afin de garantir la continuité d'activité en haute saison, sécuriser les échanges inter-sites et préparer l'ouverture du site de Rennes.
 
-Notre entreprise intervient en tant que prestataire pour étudier l’infrastructure existante, identifier les risques, proposer des améliorations et démontrer la faisabilité de certaines solutions techniques à travers une maquette.
+Notre équipe intervient en tant que prestataire pour étudier l'existant, mener l'analyse de risques (EBIOS RM), concevoir l'architecture cible, démontrer sa faisabilité technique sur un environnement de test (données fictives) et fournir un plan d'action chiffré. Le périmètre exclut la maintenance et l'exploitation à long terme : les livrables sont conçus pour être maintenus en autonomie par l'administrateur unique de KerLogis et son prestataire actuel.
 
-### 1.1. Priorités métier communiquées par le Product Owner
+### 1.1. Priorités métier et contraintes communiquées par le Product Owner
 
-- Maintenir le fonctionnement des services essentiels à l’activité logistique : ERP, scanners et Wi-Fi
-- Éviter la perte de données et pouvoir restaurer les services
-- Apporter des garanties de sécurité au client grand compte et à l’assureur
-- Préparer l’ouverture du site de Rennes et la croissance de l’entreprise
+* **Continuité d'activité (SLA critiques) :**
+   Haute saison (novembre à janvier) : RTO <= 2 heures sur les services critiques (Odoo, scanners/Wi-Fi, échanges transporteurs, application de tournées).
+   Hors haute saison : RTO <= 4 heures (une demi-journée maximum en mode dégradé papier).
+   Perte de données maximale (RPO) : < 1 heure pour Odoo , <= 24 heures (sauvegarde de la veille) pour le serveur de fichiers bureautiques.
+* **Résilience opérationnelle :** Poursuite de l'activité des préparateurs (scanners/Odoo) en cas de coupure Internet et fiabilisation de la liaison inter-sites Brest–Lorient.
+* **Fenêtre de maintenance :** Aucune interruption planifiée en semaine ou en haute saison, interventions uniquement le dimanche soir entre 20h00 et 04h00 (hors haute saison).
+* **Conformité et réassurance :** Production d'éléments de preuve de sécurité et de maîtrise des risques pour le client grand compte et l'assureur.
+* **Evolutivité :** Préparation de l'intégration du futur site de Rennes.
+* **Contraintes budgétaires et humaines :** Enveloppe cible de 40 000 € en investissement (CAPEX) et 8 000 €/an en fonctionnement (OPEX), avec une architecture simple et documentée pour un administrateur système seul.
 
-### 1.2. Résultats attendus
+### 1.2. Périmètre de la maquette vs Recommandations
 
-- Comprendre les besoins et les contraintes de KerLogis
-- Analyser les risques de l’infrastructure existante avec la méthode EBIOS RM
-- Proposer une architecture modernisée adaptée aux besoins métier, au budget et aux contraintes de sécurité
-- Réaliser une maquette permettant de valider certains choix techniques
-- Tester les mécanismes de sauvegarde et de restauration
-- Présenter les résultats, les limites de la maquette et un plan d’amélioration priorisé
-
----
-
-## 2. Parcours principal retenu
-
-**Parcours : analyser l’existant, évaluer les risques, concevoir une solution, réaliser et tester une maquette, puis restituer les recommandations au client**
-
-Ce parcours est composé de six activités principales :
-
-1. Comprendre les besoins et l’infrastructure existante
-2. Analyser et prioriser les risques
-3. Concevoir l’architecture cible
-4. Réaliser la maquette d’infrastructure
-5. Tester la fiabilité, la sécurité et la restauration
-6. Restituer les résultats et préparer les évolutions futures
+* **Démontré réellement dans la maquette :** Virtualisation (Proxmox) avec migration du serveur de fichiers puis d'Odoo, sauvegarde automatisée et test de restauration, segmentation réseau et pare-feu, supervision avec alertes, automatisation des déploiements (CI/CD / scripts).
+* **Traité sous forme d'étude et de recommandations chiffrées :** Renouvellement du serveur physique et des scanners, migration vers le cloud public, mise en place d'un annuaire centralisé (AD) et de la double authentification (MFA), matrice de responsabilités post-projet.
 
 ---
 
-## 3. Activités principales et User Stories
+## 2. Parcours utilisateurs et activités principales
 
-### Activité 1 – Comprendre les besoins et l’infrastructure existante
+Le Story Mapping est structuré autour des trois parcours utilisateurs de KerLogis, complétés par les exigences de gouvernance et de conformité de la direction. Les activités sont ordonnées chronologiquement de gauche à droite.
 
-Objectif : comprendre le fonctionnement de KerLogis, ses contraintes métier et les problèmes rencontrés avant de proposer une solution
+### 2.1. Parcours 1 - Administrateur informatique : détecter, diagnostiquer et rétablir un incident
 
-- Recueillir les besoins du client : en tant que prestataire, je veux recueillir et reformuler les besoins de KerLogis afin de définir une solution adaptée à ses priorités métier
-- Cartographier les parties prenantes : en tant que prestataire, je veux identifier les acteurs concernés, leurs responsabilités et leurs attentes pour comprendre les interactions entre KerLogis et son environnement
-- Documenter l’architecture : en tant que prestataire, je veux documenter l’architecture existante et les dépendances entre les services pour comprendre les contraintes techniques et préparer son évolution
+**Objectif :** Être alerté rapidement d'une panne, identifier sa cause et restaurer les services dans le respect des RTO/RPO exigés, en autonomie.
 
-### Activité 2 – Analyser et prioriser les risques
+| Activité | User Stories |
+| :--- | :--- |
+| **Surveiller l'infrastructure** | **P0** – En tant qu'administrateur, je veux visualiser en temps réel l'état des services critiques (Odoo, fichiers, liaison Lorient, réseau) afin d'anticiper ou repérer immédiatement une indisponibilité. |
+| **Détecter un incident** | **P0** – En tant qu'administrateur, je veux recevoir une alerte automatique en moins de 5 minutes lorsqu'un service critique ou la liaison Brest–Lorient tombe afin de respecter le RTO de 2h. |
+| **Diagnostiquer la panne** | **P0** – En tant qu'administrateur, je veux accéder à des journaux centralisés et filtrés par segment réseau afin d'identifier rapidement l'origine d'un dysfonctionnement ou d'un blocage pare-feu. |
+| **Restaurer les fichiers** | **P0** – En tant qu'administrateur, je veux restaurer le serveur de fichiers à partir de la sauvegarde automatisée de la veille (RPO < 24h) en moins de 2 heures afin de rétablir l'accès aux documents bureautiques. |
+| **Restaurer Odoo** | **P0** – En tant qu'administrateur, je veux restaurer la base de données et le service Odoo avec moins d'une heure de perte de données (RPO < 1h) en moins de 2 heures (RTO < 2h) afin de reprendre l'activité logistique. |
+| **Vérifier et tracer** | **P1** – En tant qu'administrateur, je veux exécuter une procédure de contrôle post-restauration et consigner l'incident dans un registre afin de garantir l'intégrité des données et capitaliser sur la panne. |
 
-Objectif : identifier les menaces de l’activité de KerLogis et déterminer les risques à traiter en priorité
+### 2.2. Parcours 2 – Préparateur de commandes (Brest, Lorient, futur site Rennes) : préparer et expédier
 
-- Réaliser l’analyse de risques EBIOS RM : en tant que prestataire, je veux analyser les actifs, les sources de risque et les scénarios d’attaque afin d’évaluer les risques de l’infrastructure
-- Prioriser les mesures correctives : en tant que prestataire, je veux hiérarchiser les mesures de sécurité selon les risques, les impacts métier et les contraintes budgétaires pour proposer un plan d’action réaliste
-- Réviser l’analyse des risques : en tant que prestataire, je veux réévaluer les risques si une migration vers le cloud est envisagée afin d’identifier les nouveaux risques associés à cette migration
+**Objectif :** Assurer la préparation des commandes sans interruption grâce à la disponibilité d'Odoo et des scanners, y compris en mode dégradé.
 
-### Activité 3 – Concevoir l’architecture cible
+| Activité | User Stories |
+| :--- | :--- |
+| **Accéder à Odoo (local & Lorient)** | **P0** – En tant que préparateur (à Brest ou Lorient), je veux accéder de manière fluide et sécurisée à Odoo via une liaison inter-sites fiable afin de consulter mes bons de préparation sans latence. |
+| **Scanner les produits** | **P0** – En tant que préparateur, je veux utiliser mon scanner Wi-Fi sur un réseau dédié et isolé afin d'enregistrer les articles en temps réel sans interférence ni coupure. |
+| **Continuer hors ligne (coupure WAN)** | **P0** – En tant que préparateur, je veux pouvoir continuer à scanner et préparer les commandes en local en cas de coupure Internet afin de ne pas bloquer l'entrepôt pendant la haute saison. |
+| **Synchroniser après coupure** | **P0** – En tant que préparateur, je veux que les opérations enregistrées pendant une coupure soient resynchronisées (ou basculées via procédure papier/secours) sans perte ni doublon dès le retour du réseau. |
+| **Transmettre aux transporteurs** | **P1** – En tant que préparateur, je veux que les flux vers les transporteurs et l'application de tournées soient rétablis prioritairement après un incident afin d'éviter tout retard d'expédition. |
 
-Objectif : proposer une architecture plus fiable, sécurisée et évolutive.
+### 2.3. Parcours 3 – Administrateur informatique : faire évoluer et maintenir l'infrastructure
 
-- Concevoir l’architecture cible : en tant que prestataire, je veux proposer une architecture adaptée aux besoins de KerLogis pour réduire les risques identifiés et préparer l’évolution de l’entreprise
-- Mettre en place une plateforme de virtualisation : en tant que prestataire, je veux disposer d’une plateforme de virtualisation opérationnelle pour héberger les services de démonstration de la maquette
-- Comparer les solutions cloud : en tant que prestataire, je veux comparer les différents scénarios de migration vers AWS, Azure ou GCP afin d’éclairer les choix futurs de KerLogis
-- Comparer les coûts et les contraintes : en tant que prestataire, je veux comparer les coûts, la latence, la souveraineté et les risques des solutions envisagées pour formuler une recommandation argumentée
+**Objectif :** Déployer des mises à jour, préparer l'arrivée du site de Rennes et piloter la sécurité sans risquer d'interrompre la production.
 
-### Activité 4 - Réaliser la maquette d’infrastructure
-
-Objectif : mettre en oeuvre une partie représentative de l’architecture proposée pour valider sa faisabilité
-
-- Déployer un service pilote : en tant que prestataire, je veux déployer un service non critique sur la maquette pour valider son fonctionnement sans intervenir directement sur les services de production
-- Automatiser la configuration d’un service : en tant que prestataire, je veux automatiser la configuration d’un service afin de limiter les erreurs et de rendre le déploiement reproductible
-- Décrire l’infrastructure avec Terraform : en tant que prestataire, je veux décrire les ressources de la maquette sous forme de code afin de faciliter leur reproduction
-- Configurer les systèmes avec Ansible : en tant que prestataire, je veux automatiser la configuration des systèmes afin de rendre les déploiements plus fiables
-- Mettre en place une chaîne CI/CD : en tant que prestataire, je veux automatiser et contrôler les déploiements afin de démontrer un processus de livraison contrôlé et reproductible
-
-### Activité 5 – Tester la fiabilité, la sécurité et la restauration
-
-Objectif : vérifier le comportement de la maquette, démontrer les mécanismes de récupération et identifier les limites de la solution
-
-- Automatiser les sauvegardes  en tant que prestataire, je veux automatiser les sauvegardes des données et des services de la maquette afin de limiter les risques de perte de données
-- Tester la restauration : en tant que prestataire, je veux restaurer une sauvegarde et vérifier le fonctionnement du service afin de démontrer que les données peuvent être récupérées
-- Superviser les services et les ressources : en tant que prestataire, je veux superviser les services et les ressources de la maquette afin de détecter les anomalies et anticiper les incidents
-- Recevoir des alertes : en tant que prestataire, je veux recevoir des alertes en cas d’anomalie afin de démontrer comment un incident pourrait être détecté
-- Centraliser les journaux : en tant que prestataire, je veux centraliser les journaux afin de faciliter l’analyse des événements et la compréhension des incidents
-
-### Activité 6 – Restituer les résultats et préparer les évolutions futures
-
-Objectif : fournir à KerLogis une vision claire de la solution proposée, des risques résiduels et des prochaines étapes possibles.
-
-- Présenter le plan de traitement des risques : en tant que prestataire, je veux présenter les mesures correctives priorisées afin d’aider KerLogis à décider des actions à mettre en œuvre
-- Présenter la comparaison des solutions : en tant que prestataire, je veux restituer les coûts, les avantages et les contraintes des scénarios étudiés afin d’éclairer les décisions de la direction
-- Documenter l’architecture proposée : en tant que prestataire, je veux fournir les schémas et la documentation technique afin que KerLogis puisse comprendre la solution et envisager sa mise en œuvre
-- Présenter les limites et les évolutions possibles : en tant que prestataire, je veux présenter les limites de la maquette, les risques résiduels et les évolutions recommandées afin de préparer les décisions futures du client
+| Activité | User Stories |
+| :--- | :--- |
+| **Tester avant mise en prod** | **P0** – En tant qu'administrateur, je veux cloner une machine virtuelle sur Proxmox afin de valider une mise à jour ou une règle de pare-feu en environnement isolé avant de toucher à la production. |
+| **Déployer sans interruption** | **P0** – En tant qu'administrateur, je veux déployer automatiquement les configurations via des scripts/pipelines simples exclusivement sur la fenêtre autorisée (dimanche 20h–04h, hors haute saison) afin d'éviter toute erreur humaine et tout arrêt en journée. |
+| **Revenir en arrière (Rollback)** | **P0** – En tant qu'administrateur, je veux pouvoir restaurer un snapshot Proxmox en moins de 15 minutes en cas d'échec d'une mise à jour afin de garantir la reprise avant l'ouverture de l'entrepôt à 4h. |
+| **Intégrer le site de Rennes** | **P0** – En tant qu'administrateur, je veux disposer d'une architecture réseau segmentée et d'un modèle de déploiement standardisé afin d'intégrer facilement le futur site de Rennes dans le budget cible (40k€ CAPEX / 8k€ OPEX). |
+| **Exploiter en autonomie** | **P0** – En tant qu'administrateur seul, je veux disposer de procédures d'exploitation pas-à-pas et d'une répartition claire des rôles (admin interne vs prestataire actuel) afin de maintenir l'infrastructure sans dépendance critique. |
+| **Rassurer clients et assureur** | **P0** – En tant que direction de KerLogis, je veux disposer d'une analyse de risques EBIOS RM formalisée et d'un plan d'amélioration chiffré afin de prouver notre niveau de sécurité au client grand compte et à l'assureur. |
 
 ---
 
-## 4. Releases et priorisation
+## 3. Découpage incrémental par Releases (Lissage R0 à R4)
 
-Les releases sont organisées de manière incrémentale. Chaque release doit produire un résultat démontrable et exploitable dans le cadre du projet.
+Pour éviter tout effet tunnel en fin de projet, l'analyse de risques (EBIOS RM) précède et oriente la conception de l'architecture cible. Le chiffrage budgétaire (CAPEX/OPEX) et la documentation d'exploitation sont construits au fil de l'eau dès la R1.
 
-### R0 – Cadrage (S1–S2)
+### R0 – Cadrage et alignement métier
+* **Objectif :** Valider les parcours utilisateurs, les SLA (RTO/RPO), le périmètre maquette/recommandations et récupérer l'inventaire/schéma réseau existant.
+* **Livrables :** Story Mapping v2, Product Backlog priorisé avec critères d'acceptation chiffrés, planning lissé R1–R4.
 
-Objectif : comprendre et cadrer la demande avant toute conception
+### R1 – Analyse de risques (EBIOS RM) & Socle d'infrastructure (MVP)
+* **Objectif :** Identifier les scénarios de risques majeurs pour dimensionner l'architecture cible, monter le socle Proxmox segmenté et démontrer la sauvegarde/restauration sur un premier service.
+* **Contenu technique & méthodologique :**
+  * Réalisation des ateliers EBIOS RM (socle, sources de risques, scénarios stratégiques et opérationnels) $\rightarrow$ **définition de l'architecture cible validée par les risques**.
+  * Déploiement de l'hyperviseur Proxmox et segmentation réseau (VLANs serveurs, scanners/Wi-Fi, administration, inter-sites Brest–Lorient) avec pare-feu.
+  * **Migration du serveur de fichiers** (données fictives) + automatisation de la sauvegarde quotidienne et test de restauration validant le **RPO < 24h**.
+  * *Fil de l'eau :* Amorçage du tableau budgétaire (coûts socle virtualisation et réseau) et rédaction des premières fiches d'exploitation admin.
 
-Travaux prévus :
-- Recueil et reformulation des besoins du client
-- Identification des hypothèses et des questions ouvertes
-- Définition du périmètre et du hors-périmètre
-- Cartographie des parties prenantes
-- Description de parcours utilisateurs
-- Elaboration du Story Mapping et du Product Backlog
-- Définition de la Definition of Done et des règles du tableau Kanban
+### R2 – Haute disponibilité des services critiques (Odoo) & Supervision
+* **Objectif :** Sécuriser le service le plus critique (Odoo), garantir la continuité des scanners/liaison Lorient et mettre en place la détection d'incidents.
+* **Contenu technique & méthodologique :**
+  * Ateliers EBIOS RM (traitement du risque et mesures de sécurité) $\rightarrow$ **dossier de preuves pour l'assureur et le client grand compte**.
+  * **Migration d'Odoo** sur la maquette (données fictives) avec sauvegarde incrémentale/horaire et test de restauration validant le **RPO < 1h et RTO < 2h**.
+  * Simulation de coupure réseau (liaison Lorient / accès Internet scanners) et validation des mécanismes de résilience / mode dégradé.
+  * Déploiement de la supervision et des alertes (détection < 5 min sur Odoo, fichiers, réseau).
+  * *Fil de l'eau :* Mise à jour du chiffrage CAPEX/OPEX (sauvegarde, supervision, liens WAN) et documentation des procédures de reprise après incident.
 
-Livrables : analyse de la demande, cartographie des parties prenantes, parcours utilisateurs, Story Mapping, Product Backlog initial et règles de fonctionnement de l’équipe
+### R3 – Automatisation des déploiements, Études d'extension & Pré-bilan budgétaire
+* **Objectif :** Automatiser l'administration pour soulager l'administrateur unique, intégrer l'architecture du futur site de Rennes et finaliser les études hors-maquette.
+* **Contenu technique & méthodologique :**
+  * Mise en place des scripts/pipelines d'automatisation (déploiement reproductible, snapshots pré-maintenance, respect de la fenêtre dimanche 20h–04h).
+  * Intégration logique du **site de Rennes** dans l'architecture cible et les règles de pare-feu.
+  * Réalisation des études et recommandations : renouvellement matériel/scanners, étude comparative Cloud public, opportunité AD/MFA.
+  * *Fil de l'eau :* Finalisation du budget complet (respect des **40 000 € CAPEX / 8 000 € OPEX**) et rédaction de la matrice RACI (Admin KerLogis vs Prestataire actuel).
 
-### R1 – Socle et MVP (S3–S4)
-
-Objectif : disposer d’une première maquette fonctionnelle permettant de démontrer un parcours technique complet
-
-User Stories prioritaires :
-- Plateforme de virtualisation opérationnelle
-- Documentation minimale de l’architecture
-- Déploiement d’un service pilote non critique
-- Sauvegarde automatisée du service pilote
-- Restauration de la sauvegarde et vérification du fonctionnement
-
-Résultat attendu : Un service de démonstration est déployé sur la maquette, sauvegardé, restauré et vérifié. Ce résultat valide un premier scénario de bout en bout sans intervenir directement sur l’ERP de production.
-
-### R2 – Risques et sécurité (S5–S6)
-
-Objectif : analyser les risques et définir les mesures de sécurité prioritaires
-
-Travaux prévus :
-- Réalisation des ateliers 1 à 4 de la méthode EBIOS RM
-- Identification des actifs, des sources de risque et des scénarios stratégiques et opérationnels
-- Priorisation des risques et préparation des mesures correctives
-- Prise en compte des accès, de la segmentation réseau et des services exposés dans l’architecture proposée
-- Documentation des écarts et des limites de la maquette
-
-Résultat attendu : une analyse de risques documentée et des recommandations de sécurité justifiées par les besoins de KerLogis
-
-### R3 – Résilience et visibilité (S7–S8)
-
-Objectif : démontrer les capacités de détection et de récupération de la maquette
-
-User Stories prioritaires :
-- Supervision des services et des ressources
-- Alertes en cas d’anomalie
-- Centralisation des journaux
-- Approfondissement des tests de restauration
-
-Travaux complémentaires :
-- Atelier 5 EBIOS RM : traitement des risques et identification des risques résiduels
-- Définition des objectifs de reprise RTO et RPO, à confirmer avec le PO
-- Tests de récupération et documentation des résultats
-- Préparation de cas de détection liés aux scénarios de risque identifiés
-
-Résultat attendu : une maquette dont les mécanismes de supervision, de journalisation et de restauration peuvent être démontrés, avec leurs limites clairement documentées
-
-### R4 – Automatisation, étude complémentaire et finalisation (S9–S10)
-
-Objectif : compléter la maquette, étudier les possibilités d’évolution et préparer la restitution finale
-
-User Stories et travaux envisagés :
-- Automatisation de la configuration d’un service
-- Infrastructure as Code avec Terraform
-- Configuration automatisée avec Ansible
-- Chaîne CI/CD
-- Comparaison de scénarios de migration vers le cloud
-- Comparaison des coûts, de la latence, de la souveraineté et des risques
-- Révision de l’analyse de risques en cas de migration envisagée
-- Finalisation de la documentation technique
-- Préparation du plan d’amélioration priorisé et de la restitution finale
-
-Résultat attendu : une maquette documentée, une étude complémentaire adaptée au parcours choisi et des recommandations destinées à KerLogis
-
----
-
-## 5. Définition du MVP
-
-Le MVP correspond au plus petit parcours technique complet qui permet de démontrer une valeur concrète à KerLogis.
-
-MVP retenu :
-1. Disposer d’une plateforme de virtualisation opérationnelle
-2. Documenter l’architecture minimale nécessaire à la démonstration
-3. Déployer un service pilote non critique
-4. Automatiser sa sauvegarde
-5. Restaurer la sauvegarde et vérifier le fonctionnement du service
-
-### Pourquoi ce MVP ?
-
-- Il valide un parcours technique complet de bout en bout
-- Il répond à la préoccupation métier liée à la perte de données
-- Il limite les risques en évitant toute intervention directe sur l’ERP de production
-- Il fournit une base pour les évolutions ultérieures : sécurité, supervision, journalisation et automatisation
-- Il permet de démontrer la faisabilité d’une solution avant d’envisager son déploiement sur la plateforme de production
-
-Le MVP constitue une preuve de faisabilité dans le cadre du projet. Il ne signifie pas que l’infrastructure de production est réparée, ni que notre entreprise s’engage à la maintenir.
-
----
-
-## 6. Périmètre et hors-périmètre
-
-### Dans le périmètre actuel
-
-- Analyse de la demande et des besoins métier
-- Analyse des risques avec EBIOS RM
-- Conception d’une architecture cible
-- Réalisation et tests d’une maquette
-- Démonstration des sauvegardes et de la restauration
-- Étude de la supervision, de la journalisation et de l’automatisation selon le parcours retenu
-- Documentation et recommandations
-- Étude comparative de solutions d’évolution lorsque cela est pertinent
-
-### Hors-périmètre par défaut, à confirmer
-
-- Garantie d’absence de panne de l’infrastructure de production
-- Migration complète de l’ERP et des données de production
-- Engagement de disponibilité ou de temps de rétablissement en production
-- Surveillance continue de l’infrastructure après la fin du projet
-- Gestion quotidienne des incidents et des mises à jour
-- Maintien en condition opérationnelle à long terme
-- Toute prestation de maintenance non définie dans un contrat distinct
+### R4 – Recette globale, Mesure des limites et Soutenance finale
+* **Objectif :** Valider l'ensemble des scénarios de bout en bout (pannes, restaurations, déploiements), documenter les risques résiduels et livrer le dossier complet à KerLogis.
+* **Contenu technique & méthodologique :**
+  * Campagne de tests de bout en bout avec mesures chronométrées des RTO/RPO réels de la maquette.
+  * Formalisation des risques résiduels et des limites de la maquette (ce qui diffère de la production).
+  * Livraison du dossier d'architecture, du manuel d'exploitation pour l'administrateur seul et du plan d'action priorisé sur 12–24 mois.
