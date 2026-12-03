@@ -119,58 +119,111 @@ Plusieurs contraintes doivent être prises en compte :
 - Budget : les moyens financiers sont limités.
 - Calendrier : le calendrier du client grand compte peut évoluer. L’entreprise nous informera de tout changement.
 
-## 6. SYNTHESE DES REPONSES DU PRODUCT OWNER
 
-**Budget estimé :**
+# Q13. Votre intervention comprend-elle la maintenance à long terme de l'infrastructure ?
 
-Environ 40 000 € d’investissement, hors temps de travail de l’équipe interne. Trois scénarios doivent être comparés : 20 000 €, 40 000 € et 60 000 €. Le budget définitif sera arbitré en fonction des propositions.
+Réponse :
 
-**Priorités principales :**
+Non. L'intervention porte sur une analyse des risques, la conception d'une architecture cible, la réalisation d'une maquette et la formulation de recommandations.
 
-- Assurer la disponibilité de l’ERP Odoo et des scanners.
-- Éviter les pertes de données en cas de panne.
-- Renforcer la sécurité afin de rassurer le client grand compte et l’assureur.
+Aucun contrat de maintenance à long terme n'est prévu.
 
-**Services critiques :**
+Les recommandations devront cependant préciser qui sera chargé de chaque action après notre intervention :
 
-- ERP Odoo.
-- Scanners mobiles.
-- Wi-Fi de l’entrepôt.
-- Échanges de fichiers avec les transporteurs.
+- L'administrateur de KerLogis.
+- Le prestataire informatique actuel.
+- Un autre prestataire si nécessaire.
 
-**Contraintes de disponibilité :**
+La documentation devra être suffisamment claire pour permettre à l'administrateur de comprendre et d'exploiter les solutions proposées.
 
-L’entreprise peut fonctionner en mode dégradé sur papier pendant une demi-journée au maximum. Les interruptions en semaine pendant les heures d’activité sont interdites. Les interventions doivent être planifiées de préférence la nuit ou le week-end.
+# Q14. Quel service souhaitez-vous voir migré sur la maquette ?
 
-Les délais précis de reprise des services et la quantité maximale de données pouvant être perdue restent à définir.
+Réponse :
 
-**Perspectives d'évolution :**
+KerLogis recommande de commencer par le serveur de fichiers, car il permet d'illustrer concrètement la récupération des fichiers de la veille.
 
-Ouverture du site de Rennes dans environ six mois et hausse d’activité estimée entre 20 et 30 % sur deux ans. L’infrastructure doit pouvoir évoluer sans nécessiter une refonte complète.
+Le portail clients constitue un second candidat si le temps le permet.
 
-**Orientation Cloud :**
+Odoo est le service le plus critique. Sa sauvegarde et sa restauration pourront être démontrées dans une release ultérieure, sur des données fictives.
 
-L’hébergement externe est envisageable si son intérêt est démontré, si les coûts restent raisonnables et si la solution est maîtrisée. Il faut garantir le fonctionnement des scanners en cas de coupure Internet, notamment à Lorient, et éviter la dépendance à un seul prestataire.
+Tous les travaux de la maquette doivent utiliser exclusivement des jeux de données fictifs. Aucune donnée réelle de KerLogis ne sera fournie.
 
-**Attentes pour la fin du semestre :**
+# Q15. Quels objectifs de reprise et de sauvegarde devons-nous retenir ?
 
-- Une analyse des risques claire.
-- Un plan d’action priorisé et chiffré.
-- Une démonstration des premières améliorations.
-- Des éléments de réponse au questionnaire de sécurité du client grand compte.
+Réponse :
 
-**Contraintes particulières :**
+KerLogis ne dispose pas de contrat de maintenance et ne fournit pas de GTR ou de GTI contractuelles.
 
-- Aucune coupure en semaine pendant les heures d’activité.
-- Interventions privilégiées la nuit ou le week-end.
-- Un seul administrateur système disponible et très occupé.
-- Budget limité.
-- Calendrier du client grand compte susceptible d’évoluer.
+L'équipe KerSecure doit donc proposer des objectifs adaptés aux besoins métier, en s'appuyant sur les contraintes communiquées :
 
-**Points restant à clarifier :**
+| Service / donnée                   | Besoin exprimé                                    |
+| ---------------------------------- | ------------------------------------------------- |
+| Odoo                               | Ressaisie maximale d'environ 1 heure d'activité   |
+| Fichiers bureautiques              | Récupération des fichiers de la veille suffisante |
+| Services critiques en haute saison | Environ 2 heures d'interruption tolérées          |
+| Mode dégradé hors haute saison     | Une demi-journée maximum                          |
 
-- Les délais de reprise acceptables pour chaque service critique.
-- La quantité maximale de données pouvant être perdue après un incident.
-- Les exigences précises concernant la localisation des données.
-- Les pénalités contractuelles liées aux retards de livraison.
-- Les exigences détaillées du questionnaire de sécurité du client grand compte.
+### Q16. Quels éléments doivent être réellement mis en œuvre dans la maquette ?
+
+Réponse :
+
+Les éléments suivants doivent faire l'objet d'une démonstration réelle :
+
+- Virtualisation sur Proxmox avec au moins un service migré.
+- Sauvegarde automatisée et restauration testée.
+- Segmentation du réseau et mise en place d'un pare-feu.
+- Supervision avec alertes.
+- Automatisation des déploiements à l'aide de pipelines et de scripts.
+
+Les éléments suivants peuvent rester au stade de recommandations ou d'études :
+
+- Renouvellement du serveur physique.
+- Renouvellement des scanners.
+- Migration complète vers un cloud public : une étude comparative suffit.
+- Annuaire centralisé et double authentification, qui relèvent plutôt d'autres équipes.
+
+Chaque choix devra être justifié par les risques couverts et le budget disponible.
+
+# Q17. Quels éléments complémentaires pouvez-vous nous fournir sur l'infrastructure actuelle ?
+
+Réponse :
+
+KerLogis peut transmettre :
+
+- Un schéma réseau partiel.
+- Un inventaire du parc informatique.
+
+Ces documents sont incomplets, mais pourront aider à approfondir l'analyse de l'infrastructure existante.
+
+Le PO a indiqué qu'il transmettrait notre demande à l'administrateur et nous a demandé de lui rappeler de nous communiquer ces éléments.
+
+---
+
+#6. Documents complémentaires transmis par le PO
+
+Le PO a également transmis trois catégories de documents à exploiter dans le cadre du projet :
+
+- **Questionnaire d’évaluation de la sécurité des fournisseurs :** exigences auxquelles KerLogis doit pouvoir répondre et éléments justificatifs attendus.
+- **Courrier de l'assureur :** demandes, recommandations ou exigences à prendre en compte dans l'analyse des risques et les recommandations.
+
+---
+
+# 7. Synthèse des besoins et contraintes
+
+| Domaine        | Besoin ou contrainte                                                 |
+| -------------- | -------------------------------------------------------------------- |
+| Disponibilité  | Préserver l'accès à Odoo et aux scanners                             |
+| Continuité     | Maintenir le fonctionnement des scanners en cas de coupure Internet |
+| Sauvegarde     | Éviter les pertes de données                                         |
+| Odoo           | Limiter la ressaisie à environ 1 heure d'activité                    |
+| Fichiers       | Pouvoir récupérer les fichiers de la veille                         |
+| Haute saison   | Tolérer environ 2 heures d'interruption des services critiques      |
+| Mode dégradé   | Une demi-journée maximum hors haute saison                           |
+| Réseau         | Prendre en compte la liaison moins fiable de Lorient                 |
+| Évolution      | Préparer l'intégration du futur site de Rennes                       |
+| Sécurité       | Répondre aux attentes du client grand compte et de l'assureur        |
+| Budget         | Comparer 20 000 €, 40 000 € et 60 000 €                              |
+| Fonctionnement | Environ 8 000 € par an de coûts de fonctionnement                    |
+| Exploitation   | Proposer des solutions simples pour un administrateur seul           |
+| Intervention   | Dimanche soir de 20 h à 4 h, hors haute saison                       |
+| Données        | Utiliser exclusivement des données fictives dans la maquette         |
