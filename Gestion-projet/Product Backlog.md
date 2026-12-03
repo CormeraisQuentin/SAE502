@@ -2,372 +2,199 @@
 
 ## 1. Objectif du Product Backlog
 
-Le Product Backlog regroupe les User Stories issues du Story Mapping de KerSecure. Il présente les fonctionnalités et les livrables attendus, classés par ordre de priorité et répartis dans les différentes releases.
+Le Product Backlog regroupe les besoins métier, les fonctionnalités démontrées sur la maquette et les livrables de conseil nécessaires à la sécurisation, la mise en conformité et la modernisation de l'infrastructure informatique de KerLogis.
 
-Le projet consiste à analyser l'infrastructure de KerLogis, étudier les risques, concevoir une architecture cible et réaliser une maquette permettant de démontrer la faisabilité de certains choix techniques.
+Le projet vise à :
+- Analyser et prioriser les risques de l'infrastructure existante à l'aide de la méthode EBIOS Risk Manager.
+- Concevoir une architecture cible justifiée par les risques, résiliente, évolutive (intégration future de Rennes) et exploitable par un administrateur informatique seul.
+- Réaliser une maquette isolée de la production (sur jeux de données fictifs) démontrant la virtualisation, la sauvegarde isolée/immuable et la restauration, la segmentation réseau et le chiffrement inter-sites, la supervision et l'automatisation.
+- Fournir les dossiers de conformité et de preuves pour l'assureur (Mutuelle Océane Assurances) et le client grand compte (Distri Ouest SA), ainsi qu'un plan d'action chiffré respectant l'enveloppe budgétaire (40 000 € d'investissement / 8 000 €/an de fonctionnement) et une matrice de responsabilités post-projet.
 
-Le Product Backlog ne prévoit pas d'intervention directe sur les services de production ni d'engagement de maintenance à long terme.
+**Hors périmètre :** La migration effective de la production, le remplacement physique du matériel/scanners, la migration complète vers le cloud public, l'implémentation technique d'un annuaire centralisé (AD) / MFA / EDR et la maintenance à long terme sont exclus de la maquette (traités sous forme d'études, de plans d'action datés et de recommandations chiffrées).
 
-## 2. Règles de priorisation
+---
+
+## 2. Règles de priorisation et engagements cibles (SLA & Conformité)
 
 | Priorité | Signification |
-|---|---|
-| P0 - Indispensable | Nécessaire au MVP ou au bon déroulement du projet |
-| P1 - Important | Apporte une valeur importante et doit être réalisé si possible dans le planning |
-| P2 - Complémentaire | Amélioration ou étude secondaire, réalisable selon le temps disponible |
-
-Les priorités pourront évoluer après validation du Product Owner.
-
-## 3. User Stories ordonnées
-
-### R0 - Cadrage (S1–S2)
-
-Objectif : comprendre les besoins de KerLogis et documenter l'infrastructure existante avant de concevoir une solution.
-
-#### PB-01 - Recueillir les besoins du client
-
-- User Story : En tant que prestataire, je veux recueillir et reformuler les besoins de KerLogis afin de définir une solution adaptée à ses priorités métier
-- Priorité : P0
-- Release : R0
-- Critères d'acceptation :
-  - Les besoins métier de KerLogis sont identifiés et documentés
-  - Les priorités communiquées par le Product Owner sont prises en compte
-  - Les contraintes techniques, budgétaires et organisationnelles sont recensées
-  - Les besoins reformulés sont présentés au Product Owner pour validation
-
-#### PB-02 - Cartographier les parties prenantes
-
-- User Story : En tant que prestataire, je veux identifier les acteurs concernés, leurs responsabilités et leurs attentes pour comprendre les interactions entre KerLogis et son environnement
-- Priorité : P1
-- Release : R0
-- Critères d'acceptation :
-  - Les principales parties prenantes internes et externes sont identifiées
-  - Le rôle et les responsabilités de chaque acteur sont précisés
-  - Les attentes des acteurs sont documentées lorsqu'elles sont connues
-  - Une cartographie des parties prenantes est produite
-
-#### PB-03 - Documenter l'architecture existante
-
-- User Story : En tant que prestataire, je veux documenter l'architecture existante et les dépendances entre les services pour comprendre les contraintes techniques et préparer son évolution
-- Priorité : P0
-- Release : R0
-- Critères d'acceptation :
-  - Les principaux équipements, serveurs et services connus sont recensés
-  - Les dépendances entre les services essentiels sont identifiées
-  - Les principaux flux et interconnexions connus sont représentés
-  - Les informations manquantes ou les hypothèses sont signalées
-  - Une documentation de l'existant est disponible pour l'équipe
-
-### R1 – Socle et MVP (S3–S4)
-
-Objectif : concevoir et réaliser un premier parcours technique démontrable sur la maquette, avec un service pilote sauvegardé et restaurable.
-
-#### PB-04 - Concevoir l'architecture cible
-
-- User Story : En tant que prestataire, je veux proposer une architecture adaptée aux besoins de KerLogis pour réduire les risques identifiés et préparer l'évolution de l'entreprise
-- Priorité : P0
-- Release : R1
-- Critères d'acceptation :
-  - Une proposition d'architecture cible est réalisée
-  - Les principaux composants et leurs rôles sont identifiés
-  - Les besoins de disponibilité, de sécurité et d'évolution sont pris en compte
-  - Les choix d'architecture sont justifiés par rapport aux besoins de KerLogis
-  - Les limites et les hypothèses de conception sont documentées
-
-#### PB-05 - Mettre en place une plateforme de virtualisation
-
-- User Story : En tant que prestataire, je veux disposer d'une plateforme de virtualisation opérationnelle pour héberger les services de démonstration de la maquette
-- Priorité : P0
-- Release : R1
-- Critères d'acceptation :
-  - La plateforme de virtualisation est installée et accessible
-  - Les ressources nécessaires à la maquette peuvent être allouées
-  - Une machine virtuelle peut être créée et démarrée
-  - La connectivité nécessaire au fonctionnement de la maquette est vérifiée
-  - La configuration de la plateforme est documentée
-
-#### PB-06 - Déployer un service pilote
-
-- User Story : En tant que prestataire, je veux déployer un service non critique sur la maquette pour valider son fonctionnement sans intervenir directement sur les services de production
-- Priorité : P0
-- Release : R1
-- Critères d'acceptation :
-  - Un service pilote non critique est choisi et son choix est justifié
-  - Le service est déployé sur la plateforme de virtualisation
-  - Le service démarre correctement
-  - Son accès et son fonctionnement sont vérifiés
-  - Le déploiement ne nécessite aucune intervention sur l'ERP de production
-  - Les étapes de déploiement sont documentées
-
-#### PB-07 - Automatiser les sauvegardes
-
-- User Story : En tant que prestataire, je veux automatiser les sauvegardes des données et des services de la maquette afin de limiter les risques de perte de données
-- Priorité : P0
-- Release : R1
-- Critères d'acceptation :
-  - Une procédure de sauvegarde du service pilote est configurée
-  - La sauvegarde peut être exécutée automatiquement
-  - Une sauvegarde est effectivement produite
-  - Son emplacement et sa méthode de conservation sont documentés
-  - Le résultat d'une exécution peut être vérifié
-
-#### PB-08 - Tester la restauration
-
-- User Story : En tant que prestataire, je veux restaurer une sauvegarde et vérifier le fonctionnement du service afin de démontrer que les données peuvent être récupérées
-- Priorité : P0
-- Release : R1
-- Critères d'acceptation :
-  - Une sauvegarde existante est sélectionnée
-  - Une restauration est réalisée sur la maquette
-  - Le service restauré démarre correctement
-  - L'intégrité et l'accessibilité des données sont vérifiées
-  - Les étapes, résultats et éventuelles limites du test sont documentés
-
-### R2 – Risques et sécurité (S5–S6)
-
-Objectif : identifier et prioriser les risques de sécurité de KerLogis afin de proposer des mesures correctives adaptées.
-
-#### PB-09 – Réaliser l'analyse de risques EBIOS RM
-
-- User Story : En tant que prestataire, je veux analyser les actifs, les sources de risque et les scénarios d'attaque afin d'évaluer les risques de l'infrastructure
-- Priorité : P0
-- Release : R2
-- Critères d'acceptation :
-  - Les biens essentiels et les biens supports sont identifiés
-  - Les sources de risque pertinentes sont recensées
-  - Les objectifs visés par les sources de risque sont étudiés
-  - Les scénarios stratégiques et opérationnels sont élaborés
-  - Les risques identifiés sont évalués et documentés
-  - Les ateliers EBIOS RM prévus pour cette release sont réalisés
-
-#### PB-10 - Prioriser les mesures correctives
-
-- User Story : En tant que prestataire, je veux hiérarchiser les mesures de sécurité selon les risques, les impacts métier et les contraintes budgétaires pour proposer un plan d'action réaliste
-- Priorité : P0
-- Release : R2
-- Critères d'acceptation :
-  - Les risques nécessitant un traitement prioritaire sont identifiés
-  - Des mesures correctives adaptées sont proposées
-  - Les mesures sont classées selon leur importance
-  - Les contraintes budgétaires et métier sont prises en compte
-  - Les risques qui ne peuvent pas être traités immédiatement sont signalés
-
-### R3 – Résilience et visibilité (S7–S8)
-
-Objectif : compléter la maquette avec des mécanismes de supervision, de journalisation et de détection, puis démontrer leur fonctionnement.
-
-#### PB-11 - Superviser les services et les ressources
-
-- User Story : En tant que prestataire, je veux superviser les services et les ressources de la maquette afin de détecter les anomalies et anticiper les incidents
-- Priorité : P1
-- Release : R3
-- Critères d'acceptation :
-  - Les services et ressources retenus sont intégrés à la supervision
-  - Leur état peut être consulté depuis une interface
-  - Les principales métriques utiles sont visibles
-  - Une anomalie simple peut être détectée lors d'un test
-  - La configuration de la supervision est documentée
-
-#### PB-12 - Recevoir des alertes
-
-- User Story : En tant que prestataire, je veux recevoir des alertes en cas d'anomalie afin de démontrer comment un incident pourrait être détecté
-- Priorité : P1
-- Release : R3
-- Critères d'acceptation :
-  - Au moins une règle d'alerte est configurée
-  - Une anomalie simulée déclenche une alerte
-  - L'alerte permet d'identifier le service concerné
-  - Le mode de réception de l'alerte est fonctionnel
-  - Le résultat du test est documenté
-
-#### PB-13 - Centraliser les journaux
-
-- User Story : En tant que prestataire, je veux centraliser les journaux afin de faciliter l'analyse des événements et la compréhension des incidents
-- Priorité : P1
-- Release : R3
-- Critères d'acceptation :
-  - Les journaux d'au moins un service de la maquette sont collectés
-  - Les journaux sont consultables depuis un emplacement centralisé
-  - Les événements peuvent être recherchés ou filtrés
-  - Un événement de test peut être retrouvé dans les journaux
-  - Le fonctionnement et les limites de la centralisation sont documentés
-
-### R4 - Automatisation, étude complémentaire et finalisation (S9–S10)
-
-Objectif : approfondir l'automatisation, étudier les possibilités d'évolution et fournir les recommandations finales à KerLogis.
-
-#### PB-14 - Automatiser la configuration d'un service
-
-- User Story : En tant que prestataire, je veux automatiser la configuration d'un service afin de limiter les erreurs et de rendre le déploiement reproductible
-- Priorité : P2
-- Release : R4
-- Critères d'acceptation :
-  - La configuration d'un service est décrite sous forme de procédure automatisée
-  - Cette procédure peut être exécutée sur la maquette
-  - Le service obtenu fonctionne après exécution
-  - Une nouvelle exécution permet de reproduire la configuration attendue
-  - La procédure est documentée
-
-#### PB-15 - Décrire l'infrastructure avec Terraform
-
-- User Story : En tant que prestataire, je veux décrire les ressources de la maquette sous forme de code afin de faciliter leur reproduction
-- Priorité : P2
-- Release : R4
-- Critères d'acceptation :
-  - Les ressources retenues pour la démonstration sont décrites dans des fichiers Terraform
-  - La configuration est versionnée
-  - Le plan d'exécution Terraform peut être généré
-  - Les ressources prévues correspondent à la maquette documentée
-  - Les limites liées à l'environnement de démonstration sont précisées
-
-#### PB-16 - Configurer les systèmes avec Ansible
-
-- User Story : En tant que prestataire, je veux automatiser la configuration des systèmes afin de rendre les déploiements plus fiables
-- Priorité : P2
-- Release : R4
-- Critères d'acceptation :
-  - Un ou plusieurs playbooks Ansible sont créés pour les systèmes retenus
-  - Les playbooks peuvent être exécutés sur la maquette
-  - La configuration attendue est appliquée
-  - Une nouvelle exécution ne provoque pas de modification inattendue
-  - Les fichiers et leur utilisation sont documentés
-
-#### PB-17 - Mettre en place une chaîne CI/CD
-
-- User Story : En tant que prestataire, je veux automatiser et contrôler les déploiements afin de démontrer un processus de livraison contrôlé et reproductible
-- Priorité : P2
-- Release : R4
-- Critères d'acceptation :
-  - Une chaîne CI/CD est configurée pour le périmètre retenu
-  - Un dépôt de code est associé à la chaîne
-  - Une modification déclenche le processus prévu
-  - Le résultat de l'exécution est consultable
-  - Les étapes de validation et les limites de la chaîne sont documentées
-
-#### PB-18 - Comparer les solutions cloud
-
-- User Story : En tant que prestataire, je veux comparer les différents scénarios de migration vers AWS, Azure ou GCP afin d'éclairer les choix futurs de KerLogis
-- Priorité : P2
-- Release : R4
-- Critères d'acceptation :
-  - Les solutions AWS, Azure et GCP sont étudiées
-  - Les possibilités d'hébergement des services concernés sont identifiées
-  - Les avantages et les limites de chaque solution sont présentés
-  - Les contraintes métier et techniques de KerLogis sont prises en compte
-  - Une synthèse comparative est produite
-
-#### PB-19 - Comparer les coûts et les contraintes
-
-- User Story : En tant que prestataire, je veux comparer les coûts, la latence, la souveraineté et les risques des solutions envisagées pour formuler une recommandation argumentée
-- Priorité : P1
-- Release : R4
-- Critères d'acceptation :
-  - Trois scénarios budgétaires de 20 000 €, 40 000 € et 60 000 € sont étudiés
-  - Les coûts estimés des solutions sont présentés
-  - Les contraintes de latence et de connectivité sont prises en compte
-  - Les enjeux de souveraineté et de confidentialité des données sont étudiés
-  - Les principaux risques et compromis de chaque scénario sont présentés
-  - Une recommandation argumentée est formulée
-
-#### PB-20 - Réviser l'analyse des risques
-
-- User Story : En tant que prestataire, je veux réévaluer les risques si une migration vers le cloud est envisagée afin d'identifier les nouveaux risques associés à cette migration
-- Priorité : P2
-- Release : R4
-- Critères d'acceptation :
-  - Les changements liés au scénario cloud retenu pour l'étude sont identifiés
-  - Les nouveaux risques potentiels sont recensés
-  - Les risques existants qui évoluent sont réévalués
-  - Les conséquences sur les mesures de sécurité sont précisées
-  - Les résultats sont intégrés à la documentation de l'analyse de risques
-
-#### PB-21 - Présenter le plan de traitement des risques
-
-- User Story : En tant que prestataire, je veux présenter les mesures correctives priorisées afin d'aider KerLogis à décider des actions à mettre en œuvre.
-- Priorité : P1
-- Release : R4
-- Critères d'acceptation :
-  - Les principaux risques identifiés sont rappelés
-  - Les mesures correctives proposées sont présentées par ordre de priorité
-  - Les bénéfices attendus et les contraintes de mise en œuvre sont expliqués
-  - Les risques résiduels sont signalés
-  - Le plan de traitement est compréhensible par le Product Owner
-
-#### PB-22 - Présenter la comparaison des solutions
-
-- User Story : En tant que prestataire, je veux restituer les coûts, les avantages et les contraintes des scénarios étudiés afin d'éclairer les décisions de la direction
-- Priorité : P1
-- Release : R4
-- Critères d'acceptation :
-  - Les différents scénarios étudiés sont présentés
-  - Les coûts, avantages et contraintes sont comparés
-  - Les compromis de chaque scénario sont explicités
-  - Le scénario recommandé est identifié et justifié
-  - Les éléments nécessaires à la prise de décision sont remis à KerLogis
-
-#### PB-23 - Documenter l'architecture proposée
-
-- User Story : En tant que prestataire, je veux fournir les schémas et la documentation technique afin que KerLogis puisse comprendre la solution et envisager sa mise en œuvre
-- Priorité : P1
-- Release : R4
-- Critères d'acceptation :
-  - Les schémas de l'architecture proposée sont disponibles
-  - Les principaux composants et leurs interactions sont expliqués
-  - Les choix techniques sont justifiés
-  - Les prérequis et les contraintes de mise en œuvre sont documentés
-  - La documentation distingue clairement l'architecture cible et les éléments effectivement réalisés dans la maquette
-
-#### PB-24 - Présenter les limites et les évolutions possibles
-
-- User Story : En tant que prestataire, je veux présenter les limites de la maquette, les risques résiduels et les évolutions recommandées afin de préparer les décisions futures du client
-- Priorité : P1
-- Release : R4
-- Critères d'acceptation :
-  - Les fonctionnalités effectivement démontrées sont identifiées
-  - Les limites techniques et fonctionnelles de la maquette sont précisées
-  - Les risques résiduels sont présentés
-  - Les évolutions possibles sont classées par priorité
-  - Les éléments nécessitant un projet ou un contrat distinct sont identifiés
-
-## 4. Synthèse des releases
-
-| Release | Période | Contenu principal | Résultat attendu |
-|---|---|---|---|
-| R0 - Cadrage | S1–S2 | Besoins, parties prenantes, documentation de l'existant | Demande comprise et documentée |
-| R1 - Socle et MVP | S3–S4 | Architecture cible, virtualisation, service pilote, sauvegarde et restauration | Premier parcours technique démontrable |
-| R2 - Risques et sécurité | S5–S6 | Analyse EBIOS RM et priorisation des mesures | Risques évalués et mesures proposées |
-| R3 - Résilience et visibilité | S7–S8 | Supervision, alertes et centralisation des journaux | Détection et visibilité démontrables sur la maquette |
-| R4 - Automatisation et finalisation | S9–S10 | Automatisation, étude cloud, documentation et restitution | Maquette complétée et recommandations finales |
-
-## 5. Définition des critères d'acceptation
-
-Une User Story est considérée comme acceptable lorsque :
-
-- Tous ses critères d'acceptation sont vérifiés
-- Le résultat attendu est démontrable ou le livrable est consultable
-- La documentation nécessaire est disponible
-- Les limites et les éventuelles difficultés sont signalées
-- Le résultat peut être présenté au Product Owner pour validation
-
-La validation d'une User Story ne signifie pas que les mêmes fonctionnalités sont déployées en production chez KerLogis.
-
-## 6. Périmètre du Product Backlog
-
-Le Product Backlog porte sur :
-
-- L'étude de l'infrastructure existante et des besoins métier
-- L'analyse et le traitement des risques
-- La conception d'une architecture cible
-- La réalisation et les tests d'une maquette
-- La démonstration des sauvegardes, restaurations, mécanismes de supervision et d'automatisation
-- La documentation et les recommandations destinées à KerLogis
-
-Sont exclus du périmètre :
-
-- La migration complète de l'ERP et des données de production
-- La garantie de disponibilité de l'infrastructure de production
-- La surveillance continue après le projet
-- La gestion quotidienne des incidents et des mises à jour
-- Le maintien en condition opérationnelle à long terme
-
-Toute prestation de mise en production ou de maintenance nécessiterait un périmètre et un contrat distincts.
+| --- | --- |
+| **P0 — Indispensable** | Critique pour la continuité d'activité en haute saison, la conformité réglementaire/contractuelle (Assureur / Distri Ouest) ou le socle MVP de la maquette. |
+| **P1 — Important** | Apporte une forte valeur opérationnelle pour l'administrateur seul ou les préparateurs ; à réaliser prioritairement après les P0. |
+| **P2 — Complémentaire** | Étude prospective ou optimisation secondaire selon la capacité restante. |
+
+**Valeurs de référence validées avec le Product Owner et les parties prenantes :**
+- **RTO Haute saison (novembre à janvier) :** <= 2 heures sur les services critiques (Odoo, scanners/Wi-Fi, échanges transporteurs, application de tournées).
+- **RTO Hors haute saison :** <= 4 heures (une demi-journée maximum en mode dégradé papier ; conforme à l'engagement de reprise en 4h ouvrées exigé par Distri Ouest).
+- **RPO (Perte de données maximale admissible) :** <= 1 heure pour Odoo ; <= 24 heures (fichiers de la veille) pour le serveur de fichiers bureautiques, avec copie isolée / immuable.
+- **Fenêtre de maintenance autorisée :** Dimanche soir entre 20h00 et 04h00 le lundi, exclusivement hors haute saison.
+- **Délais de notification d'incident :** Sous 24 heures auprès de Distri Ouest SA ; sous 48 heures auprès de Mutuelle Océane Assurances.
+- **Rétention des journaux (logs) :** 12 mois minimum sur les systèmes critiques.
+- **Échéances externes :** Attestation de conformité assureur avant le 1er mars 2027 (audit possible du 1er au 15 mars) ; questionnaire sécurité NIS2 Distri Ouest avant le 30 avril 2027 (objectif >= 80 % des exigences obligatoires).
+- **Enveloppe budgétaire cible :** 40 000 € en CAPEX (investissement) et 8 000 €/an en OPEX (fonctionnement).
+
+---
+
+## 3. Tâches préparatoires de cadrage (R0 — S1–S2)
+
+*Note méthodologique : Les activités ci-dessous constituent le travail interne d'initialisation et de compréhension réalisé en R0. Elles ne constituent pas des fonctionnalités livrées aux utilisateurs mais posent le socle indispensable avant le démarrage de la R1.*
+
+- **CAD-01 - Recueil des parcours et contraintes métier :** Formalisation des 3 parcours utilisateurs (préparateur, administrateur incident, administrateur déploiement) et validation des objectifs de continuité (RTO/RPO, haute saison, exigences assureur et client grand compte).
+- **CAD-02 - Cartographie des parties prenantes :** Identification des rôles actuels (administrateur interne unique, prestataire actuel, direction, préparateurs Brest/Lorient, référents sécurité/RGPD).
+- **CAD-03 - État des lieux de l'infrastructure existante :** Collecte et analyse de l'inventaire du parc et du schéma réseau partiel fourni par KerLogis ; recensement des prestataires disposant d'un accès distant et formalisation des hypothèses techniques.
+
+---
+
+## 4. User Stories ordonnées par Release (R1 à R4)
+
+### R1 — Analyse des risques (EBIOS RM) & Conception de l'architecture cible (S3–S4)
+
+**Objectif :** Mener l'analyse de risques avant de figer l'architecture afin que chaque choix technique soit dicté par les menaces réelles, les contraintes métier et les exigences de conformité.
+
+#### US-01 - Identifier et évaluer les scénarios de risques (EBIOS RM)
+- **User Story :** En tant que responsable de KerLogis, je veux connaître les scénarios de risques majeurs pesant sur mes services critiques (Odoo, scanners, fichiers, sites) afin de prioriser les investissements de sécurité et répondre aux exigences de l'assureur et de Distri Ouest.
+- **Priorité :** P0
+- **Release :** R1
+- **Critères d’acceptation :**
+  - Les ateliers EBIOS RM (socle, sources de risques, scénarios stratégiques et opérationnels) sont documentés.
+  - Les biens essentiels (préparation de commandes, données Odoo, fichiers, données clients Distri Ouest) et biens supports sont cartographiés.
+  - Les scénarios critiques (rançongiciel, panne matérielle, usurpation d'identité, coupure WAN/inter-sites) sont cotés en gravité et vraisemblance.
+  - La liste des risques prioritaires est validée avec le Product Owner avant la conception de l'architecture.
+
+#### US-02 - Concevoir une architecture cible résiliente, chiffrée et évolutive (Lorient & Rennes)
+- **User Story :** En tant qu’administrateur informatique, je veux disposer d’une architecture cible justifiée par l'analyse EBIOS RM afin de sécuriser l'existant, fiabiliser et chiffrer la liaison Brest–Lorient et préparer l'ouverture du site de Rennes.
+- **Priorité :** P0
+- **Release :** R1
+- **Critères d’acceptation :**
+  - Le schéma d'architecture cible (virtualisation, segmentation VLAN incluant Wi-Fi invités, pare-feu, sauvegarde isolée, tunnel chiffré inter-sites) est produit et relié aux risques EBIOS.
+  - L'architecture intègre explicitement le chiffrement et la fiabilisation de la liaison Brest–Lorient (exigence E3 Distri Ouest) ainsi que le modèle d'extension pour le futur site de Rennes.
+  - Les solutions retenues sont dimensionnées pour être maintenues par un administrateur seul.
+  - Une première estimation budgétaire (CAPEX <= 40 000 € / OPEX <= 8 000 €/an) accompagne le dossier d'architecture.
+
+#### US-03 - Définir les procédures de continuité en cas de coupure réseau ou Internet
+- **User Story :** En tant que préparateur logistique (à Brest ou Lorient), je veux pouvoir poursuivre la préparation des commandes en cas de coupure Internet ou d'indisponibilité réseau afin d'éviter l'arrêt de l'entrepôt.
+- **Priorité :** P0
+- **Release :** R1
+- **Critères d’acceptation :**
+  - Les dépendances des scanners Wi-Fi et d'Odoo vis-à-vis de la connexion Internet et de la liaison Brest–Lorient sont identifiées.
+  - Des modes dégradés opérationnels sont formalisés pour respecter le RTO <= 2h en haute saison (novembre–janvier) et <= 4h (mode papier) hors haute saison.
+  - Les modalités de resynchronisation sans doublon au retour du réseau sont définies.
+  - Les prérequis nécessitant un renouvellement matériel (scanners avec mode hors-ligne) sont isolés dans les recommandations chiffrées.
+
+---
+
+### R2 — Socle technique (MVP), Segmentation et Sauvegarde Fichiers (S5–S6)
+
+**Objectif :** Déployer le socle de virtualisation segmenté et démontrer la sauvegarde isolée et la restauration automatisée sur le premier service pilote (serveur de fichiers).
+
+#### US-04 - Déployer le socle de virtualisation Proxmox
+- **User Story :** En tant qu’administrateur informatique, je veux disposer d’un hyperviseur Proxmox opérationnel et documenté afin d’héberger les services de KerLogis de manière isolée et administrable simplement.
+- **Priorité :** P0
+- **Release :** R2
+- **Critères d’acceptation :**
+  - L'hyperviseur Proxmox est installé, configuré avec des comptes d'administration nominatifs (suppression des comptes partagés) et accessible via une interface sécurisée.
+  - L'allocation des ressources (CPU, RAM, stockage) est dimensionnée et documentée.
+  - Une procédure pas-à-pas permet à l'administrateur seul de créer, démarrer et cloner une VM.
+
+#### US-05 - Segmenter le réseau, chiffrer les flux inter-sites et filtrer les accès
+- **User Story :** En tant qu’administrateur informatique, je veux isoler les flux serveurs, scanners/Wi-Fi, Wi-Fi invités, administration et inter-sites chiffrés via un pare-feu afin d'empêcher la propagation d'un rançongiciel ou d'une panne réseau.
+- **Priorité :** P0
+- **Release :** R2
+- **Critères d’acceptation :**
+  - Au moins 5 zones/VLANs distincts sont définis et isolés sur la maquette (Administration, Serveurs critiques, Scanners/Wi-Fi métier, Wi-Fi invités/exposé, Inter-sites chiffré Brest–Lorient).
+  - Les règles de filtrage pare-feu appliquent le principe du moindre privilège entre ces zones.
+  - Des tests de connectivité prouvent que les flux légitimes (incluant le tunnel chiffré inter-sites) passent et que les flux non autorisés (ex: Wi-Fi invités ou scanner vers administration) sont bloqués.
+
+#### US-06 - Migrer le serveur de fichiers et valider la restauration isolée (RPO <= 24h)
+- **User Story :** En tant qu’administrateur informatique, je veux automatiser la sauvegarde quotidienne du serveur de fichiers vers un stockage isolé et tester sa restauration afin de récupérer les documents bureautiques de la veille en cas d'incident ou de rançongiciel.
+- **Priorité :** P0
+- **Release :** R2
+- **Critères d’acceptation :**
+  - Un serveur de fichiers pilote contenant un jeu de données fictives est déployé sur Proxmox.
+  - Une sauvegarde automatisée s'exécute avec une fréquence garantissant un RPO <= 24 heures, incluant au moins une copie isolée ou non modifiable (immuable) (exigence #2 Assureur / C2 Distri Ouest).
+  - Un test de restauration complète après suppression simulée de fichiers est exécuté en moins de 2 heures (RTO <= 2h) avec vérification de l'intégrité des données et rapport documenté (exigence #3 Assureur / C3 Distri Ouest).
+
+---
+
+### R3 - Résilience d'Odoo, Supervision et Automatisation des déploiements (S7–S8)
+
+**Objectif :** Sécuriser le service le plus critique (Odoo) selon les SLA haute saison, mettre en place la détection d'incidents avec rétention des journaux sur 12 mois et automatiser les tâches d'administration.
+
+#### US-07 - Déployer Odoo (données fictives) et valider le PRA (RPO <= 1h / RTO <= 2h)
+- **User Story :** En tant qu’administrateur informatique, je veux sauvegarder fréquemment la base de données et l'application Odoo vers un support isolé et pouvoir les restaurer rapidement afin de limiter la perte de données à 1 heure et l'arrêt à 2 heures en haute saison.
+- **Priorité :** P0
+- **Release :** R3
+- **Critères d’acceptation :**
+  - Une instance Odoo fonctionnelle (avec jeu de données fictives de commandes/stocks) est hébergée sur Proxmox.
+  - Le mécanisme de sauvegarde/réplication garantit une perte de données maximale (RPO) de 1 heure maximum, avec copie isolée du réseau de production.
+  - Lors d'un test de panne simulée, le service Odoo complet est restauré et opérationnel en moins de 2 heures (RTO <= 2h) chrono en main, avec rapport de test archivé.
+
+#### US-08 - Superviser les services critiques, alerter en moins de 5 minutes et journaliser sur 12 mois
+- **User Story :** En tant qu’administrateur informatique seul, je veux visualiser l'état de l'infrastructure, recevoir une alerte immédiate en cas de panne et conserver les journaux 12 mois afin d'intervenir rapidement et de répondre aux audits.
+- **Priorité :** P0
+- **Release :** R3
+- **Critères d’acceptation :**
+  - Un outil de supervision surveille en continu Proxmox, le serveur de fichiers, Odoo et l'état du lien chiffré Brest–Lorient.
+  - Une simulation de coupure d'Odoo ou du lien réseau déclenche une notification d'alerte en moins de 5 minutes.
+  - Les journaux système, pare-feu et accès critiques sont centralisés et configurés avec une politique de rétention de 12 mois minimum (exigence F2 Distri Ouest / #8 Assureur).
+
+#### US-09 - Automatiser les déploiements et snapshots dans la fenêtre de maintenance
+- **User Story :** En tant qu’administrateur informatique, je veux automatiser la configuration des serveurs et la prise de snapshots avant mise à jour afin de déployer sans erreur humaine uniquement sur le créneau autorisé (dimanche 20h–04h).
+- **Priorité :** P1
+- **Release :** R3
+- **Critères d’acceptation :**
+  - Des scripts / playbooks (Ansible / IaC) permettent de déployer ou reconfigurer un service et d'appliquer les correctifs critiques sous 30 jours de manière reproductible.
+  - Un pipeline CI/CD intègre un contrôle de fenêtre horaire (simulation du créneau dimanche 20h00–04h00 hors haute saison) et déclenche un snapshot automatique avant modification.
+  - Une procédure de retour arrière (rollback) permet de revenir à l'état initial en moins de 15 minutes en cas d'échec.
+
+#### US-10 - Évaluer l'opportunité d'une migration vers le Cloud public
+- **User Story :** En tant que responsable de KerLogis, je veux disposer d'une étude comparative objective sur le Cloud public afin de savoir s'il est pertinent pour tout ou partie de notre infrastructure.
+- **Priorité :** P2
+- **Release :** R3
+- **Critères d’acceptation :**
+  - Une comparaison synthétique (AWS, Azure, OVHcloud/GCP) évalue les coûts sur 3 ans, la latence pour les scanners, l'hébergement dans l'Union européenne (exigence G2 Distri Ouest) et la dépendance à Internet.
+  - L'étude justifie le choix d'architecture recommandé (on-premise vs hybride) au regard des 40 000 € de CAPEX et 8 000 €/an d'OPEX.
+
+---
+
+### R4 - Recette globale, Conformité Assureur/Client et Plan d'action chiffré (S9–S10)
+
+**Objectif :** Valider la maquette de bout en bout, livrer les dossiers de conformité pour Mutuelle Océane Assurances et Distri Ouest SA, et transmettre les clés d'exploitation à KerLogis.
+
+#### US-11 - Fournir les dossiers de conformité pour l'assureur et le client grand compte
+- **User Story :** En tant que responsable de KerLogis, je veux disposer de l'attestation de conformité assureur et du questionnaire de sécurité complété pour Distri Ouest afin de maintenir mes garanties cyber sans surprime et conserver mon référencement client.
+- **Priorité :** P0
+- **Release :** R4 *(alimentée dès R1)*
+- **Critères d’acceptation :**
+  - **Dossier Mutuelle Océane Assurances (échéance 1er mars 2027) :** comprend le schéma d'architecture, les preuves des mesures réalisées sur maquette (sauvegarde isolée, test de restauration daté), la liste des prestataires ayant accès à distance et le plan d'action pour les mesures hors maquette (MFA, EDR, comptes nominatifs, correctifs < 30j) permettant d'éviter la majoration de 35 % et l'exclusion rançongiciel.
+  - **Questionnaire sécurité Distri Ouest SA (échéance 30 avril 2027) :** est pré-rempli avec justification/preuves pour atteindre >= 80 % des exigences obligatoires (incluant un plan d'action daté pour les points résiduels).
+  - **Procédure de notification d'incident :** intègre explicitement l'alerte à Distri Ouest sous 24 heures et à Mutuelle Océane Assurances sous 48 heures.
+
+#### US-12 - Livrer le plan d'action chiffré (40k€ / 8k€) et la gouvernance post-projet (RACI)
+- **User Story :** En tant que responsable de KerLogis, je veux disposer d'un plan d'investissement priorisé et d'une répartition claire des rôles après votre départ afin de piloter la mise en œuvre sans dépasser mon budget ni perturber la haute saison.
+- **Priorité :** P0
+- **Release :** R4 *(préparée au fil de l'eau dès R1)*
+- **Critères d’acceptation :**
+  - Le budget détaillé distingue investissement (CAPEX <= 40 000 €) et fonctionnement annuel (OPEX <= 8 000 €/an), incluant le renouvellement serveur/scanners et les mesures obligatoires hors maquette (MFA sur accès distants/admin/messagerie, EDR postes/serveurs, gestion des comptes nominatifs avec suppression sous 48h, politique de correctifs sous 30 jours).
+  - Une matrice RACI définit précisément qui fait quoi après l'intervention entre l'administrateur interne de KerLogis, le prestataire actuel et les référents désignés (référent sécurité A1 / référent RGPD G4).
+  - Le calendrier de déploiement tient compte de l'interdiction d'intervention en haute saison (novembre–janvier) et des échéances de mars/avril 2027.
+
+#### US-13 - Réaliser la recette globale, documenter les limites et livrer le manuel d'exploitation
+- **User Story :** En tant qu’administrateur informatique seul, je veux disposer d'un manuel d'exploitation clair et connaître les limites exactes de la maquette afin de pouvoir maintenir et faire évoluer l'infrastructure en autonomie.
+- **Priorité :** P1
+- **Release :** R4 *(documentation continue R1–R4)*
+- **Critères d’acceptation :**
+  - Une campagne de tests de bout en bout valide l'enchaînement panne -> détection (< 5 min) -> restauration sur copie isolée (RTO <= 2h) -> vérification.
+  - Les limites techniques de la maquette et les risques résiduels sont explicitement listés.
+  - Le dossier d'architecture, la PSSI synthétique (exigence A2 Distri Ouest) et les procédures d'exploitation sont validés comme compréhensibles et reproductibles par le Product Owner.
+
+---
+
+## 5. Synthèse du lissage par Release
+
+| Release | Période | Thème principal | User Stories | Livrables clés & Avancement fil de l'eau |
+| :--- | :--- | :--- | :--- | :--- |
+| **R0** | S1–S2 | Cadrage & Alignement | *(CAD-01 à 03)* | Story Mapping, Product Backlog chiffré, récupération schéma/inventaire et liste des prestataires. |
+| **R1** | S3–S4 | Risques & Architecture | US-01, US-02, US-03 | EBIOS RM (ateliers 1–4), Architecture cible (chiffrement Lorient/Rennes), Modes dégradés + *Amorçage budget*. |
+| **R2** | S5–S6 | Socle MVP & Fichiers | US-04, US-05, US-06 | Proxmox, Segmentation VLAN/Pare-feu/Tunnel chiffré, Backup isolé & Restauration Fichiers (RPO <= 24h) + *Fiches admin*. |
+| **R3** | S7–S8 | Odoo, Supervision & CI/CD | US-07, US-08, US-09, US-10 | Backup isolé & Restauration Odoo (RPO <= 1h / RTO <= 2h), Alertes (< 5 min), Logs 12 mois, CI/CD (dim. 20h–04h), Étude Cloud. |
+| **R4** | S9–S10 | Recette, Conformité & Budget | US-11, US-12, US-13 | Recette chronométrée, Dossier Assureur (mars 2027) & Questionnaire Distri Ouest (avril 2027, >= 80%), Budget (40k€/8k€), RACI, Limites. |
