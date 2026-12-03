@@ -3,8 +3,6 @@
 **Projet :** Analyse de risques, architecture cible et maquette d'infrastructure  
 **Client :** KerLogis (Sites de Brest, Lorient et futur site de Rennes)  
 **Prestataire :** Équipe KerSecure  
-**Version :** 1.0 — Référentiel consolidé pour R0  
-**Date :** 3 décembre 2026  
 
 ---
 
