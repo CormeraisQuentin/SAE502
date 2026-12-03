@@ -1,151 +1,114 @@
 # Analyse de la demande - KerLogis
 
-Projet : Analyse de risques et maquette d'infrastructure
-Entreprise : KerLogis
-Équipe : KerSecure
-Version : 0.2 - Analyse complétée après échange avec le PO  
-Date : 29 Novembre 2026
-Statut : Document de travail
+Projet : Analyse de risques, architecture cible et maquette d'infrastructure
+Entreprise : KerLogis (Sites de Brest, Lorient et futur site de Rennes)
+Équipe : Equipe KerSecure
+Version : 1.0 — Cadrage consolidé après échanges avec le PO et analyse des exigences externes
+Date : 3 décembre 2026
+Statut : Document validé pour R0
 
 ## 1. Présentation générale du client
-KerLogis est une entreprise spécialisée dans la logistique et le transport régional, notamment pour la grande distribution et le commerce en ligne.
 
-Elle possède actuellement deux sites :
-- Brest (site principal)
-- Lorient (site secondaire)
+KerLogis est une entreprise bretonne spécialisée dans la logistique et le transport régional, notamment pour la grande distribution (dont le client grand compte Distri Ouest SA) et le commerce en ligne.
 
-Un troisième site doit ouvrir à Rennes dans six mois.
-
-L'entreprise comporte 65 collaborateurs et l'activité est plus importante entre novembre et janvier. Une croissance d'activité de 20 à 30 % est prévue sur les deux prochaines années.
-
-L'infrastructure informatique actuelle fonctionne sur un serveur physique qui est ancien, ce serveur héberge des services critiques.
+- Implantation : Deux sites actifs à Brest (site principal et hébergement central) et Lorient (site secondaire), avec l'ouverture prévue d'un troisième site à Rennes dans six mois.
+- Effectifs et saisonnalité : 65 collaborateurs, avec un pic d'activité critique en **haute saison (novembre à janvier)**. Une croissance de 20 à 30 % est anticipée sur les deux prochaines années, principalement portée par l'ouverture de Rennes.
+- Existant technique : L'infrastructure repose actuellement sur un serveur physique ancien hébergeant l'ensemble des services critiques (ERP Odoo, serveur de fichiers, échanges transporteurs). L'exploitation quotidienne est assurée par un administrateur système unique, appuyé ponctuellement par un prestataire externe.
 
 ## 2. Problématiques identifiées
 
-A partir du cahier des charges, plusieurs problèmes majeurs ont été trouvés :
+L'étude initiale du cahier des charges et des échanges avec KerLogis met en évidence plusieurs vulnérabilités majeures :
 
-- Aucune supervision de l'infrastructure
-- Aucune centralisation de logs
-- Matériel et systèmes anciens
-- Difficultés pour maintenir l'infrastructure
-- Infrastructure peu évolutive pour un nouveau site
-- Pas de restauration de sauvegarde prévue
-- Risque d'interruption de services essentiels à l'entreprise
-- Aucune visibilité sur les incidents et l'origine
+- Disponibilité et matériel vieillissant : Serveur physique unique et systèmes anciens exposant l'entreprise à un risque d'arrêt total (SPOF).
+- Absence de visibilité : Aucune supervision proactive ni centralisation des logs, rendant la détection et le diagnostic d'incidents lents.
+- Sauvegardes non éprouvées : Absence de copie isolée du réseau de production et aucun test de restauration documenté (vulnérabilité critique face aux rançongiciels).
+- Fragilité réseau et inter-sites : Liaison Internet de Lorient moins fiable que celle de Brest ; forte dépendance des scanners Wi-Fi et d'Odoo à la connectivité.
+- Manque d'évolutivité et de maintenabilité : Architecture difficile à maintenir par un administrateur seul et non préparée à l'intégration du site de Rennes.
+- Écarts de conformité : Absence de double authentification (MFA), présence de comptes administrateur partagés et manque de preuves formalisées pour l'assureur et les clients.
 
-## 3. Premiers pas DevCloud
+## 3. Priorités métier et exigences opérationnelles (SLA)
 
-Nous allons étudier : 
-- La mise en place d'une supervision
-- Centralisation et exploitation des logs
-- L'automatisation des déploiement et configuration des infrastructures avec outils IaaC
-- Intégration d'une chaine CI/CD
-- Les possibilités d'hébergement sur un Cloud public
+A la suite des échanges avec les représentants de KerLogis, les priorités et engagements cibles suivants ont été arrêtés :
 
-A préciser avec le PO
+### 3.1. Hiérarchie des priorités métier
 
-## 4. Echanges avec le PO
+1. Assurer la disponibilité des services critiques : Maintenir l'ERP Odoo, les scanners et le Wi-Fi de l'entrepôt, les échanges de fichiers avec les transporteurs et l'application de tournées.
+2. Garantir l'intégrité et la récupération des données : Éviter toute perte de données majeure grâce à des sauvegardes automatisées, isolées et testées.
+3. Assurer la continuité en mode dégradé : Permettre aux préparateurs de poursuivre l'activité en cas de coupure Internet ou de défaillance de la liaison Brest–Lorient.
+4. Répondre aux exigences de sécurité externes : Produire les preuves de maîtrise des risques et de conformité demandées par l'assureur cyber-risques et le client grand compte Distri Ouest SA.
+5. Préparer l'ouverture de Rennes : Concevoir une architecture réseau et serveur standardisée, reproductible sans refonte de l'existant.
 
-À la suite de nos questions, Mr Menguy, représentant de KerLogis, a apporté plusieurs précisions sur les besoins et les contraintes de l'entreprise.
+### 3.2. Objectifs de reprise (RTO) et de perte de données maximale (RPO)
 
-### 4.1 Budget
+| Service / Périmètre | RTO Haute saison (nov. – janv.) | GTR Hors haute saison | RPO (Perte max) | Mode dégradé / Contrainte |
+| :--- | :--- | :--- | :--- | :--- |
+| **ERP Odoo** | < 2 heures | < 4 heures** (1/2 journée) | < 1 heure | Retard camions dès la 2e heure ; bascule papier limitée à 1/2 journée max hors saison. |
+| **Scanners Wi-Fi, Transporteurs & Tournées** | < 2 heures | < 4 heures (1/2 journée) | Temps réel / flux | Poursuite des opérations possibles en local lors d'une coupure Internet ; reprise sans doublon. |
+| **Serveur de fichiers bureautiques** | < 2 heures | < 4 heures | < 24 heures | Récupération des fichiers de la veille suffisante ; au moins une copie isolée/immuable. |
+| **Portail clients** | Tolérance modérée | Tolérance modérée | < 24 heures | Important pour la relation client mais non bloquant pour la préparation physique immédiate. |
 
-Aucun budget définitif n'est encore fixé. Cependant, les premiers échanges indiquent une budget proche de 40 000€ d'investissement, hors temps de travail de l'équipe interne.
+---
 
-KerLogis souhaite comparer trois scénarios :
-- 20 000€ : proposition minimale
-- 40 000€ : proposition cible
-- 60 000€ : proposition renforcée
+## 4. Exigences réglementaires et contractuelles externes
 
-Le budget sera décidé en fonction des propositions présentées.
+L'analyse intègre désormais les conditions précises issues des deux documents transmis par KerLogis :
 
-KerLogis privilégie un investissement progressif, avec des résultats visibles à chaque étape.
+### 4.1. Mutuelle Océane Assurances (Contrat Cyber-risques n° CR-2021-04817)
 
-### 4.2 Priorités métier
+- Échéance critique : Production d'une attestation de mise en conformité avant le 1er mars 2027 (audit documentaire possible du 1er au 15 mars 2027).
+- Enjeu financier : Le respect des 6 mesures exigées maintient la prime à 6 800 € HT/an (plafond 500 000 €). En cas de non-conformité : majoration de prime jusqu'à +35 %, franchise portée de 5 000 € à 25 000 €, et limitation ou exclusion de la garantie rançongiciel.
+- Mesures exigées et recommandées :
+  - Exigées : MFA (accès distants, messagerie, comptes admin), sauvegardes automatiques avec copie isolée (hors ligne ou non modifiable), test de restauration documenté (< 12 mois), correctifs critiques sous 30 jours et arrêt des OS/logiciels exposés hors support, protection antivirus/EDR, suppression des comptes admin partagés.
+  - Recommandées : Segmentation réseau (incluant Wi-Fi invités), conservation des journaux critiques pendant 12 mois, plan de réponse à incident avec déclaration à l'assureur sous 48 heures, sensibilisation annuelle au phishing.
 
-1. Assurer la disponibilité de l'ERP Odoo et des scanners
-2. Éviter la perte de données en cas de panne
-3. Pouvoir rassurer le client grand compte et l'assureur sur le niveau de sécurité de l'infrastructure
+### 4.2. Distri Ouest SA (Questionnaire sécurité fournisseur – Directive NIS2)
 
-### 4.3 Continuité d'activité
+- Échéance critique : Remise du questionnaire complété avant le 30 avril 2027 (audit sur site possible à partir de mai 2027 avec préavis de 15 jours).
+- Enjeu commercial : Atteindre au moins 80 % des exigences obligatoires pour conserver le statut de fournisseur référencé (ou plan d'action daté sous 6 mois entre 50 % et 80 %).
+- Exigences techniques et organisationnelles clés :
+  - Chiffrement des liaisons inter-sites (Brest–Lorient) et des accès distants.
+  - Conservation des journaux des systèmes critiques pendant 12 mois minimum.
+  - Hébergement des données dans l'Union européenne et tenue d'un registre des traitements (RGPD).
+  - Révocation des accès sous 48 heures lors du départ d'un collaborateur.
+  - Notification de tout incident de sécurité sous 24 heures à Distri Ouest SA et engagement de reprise sous 4 heures ouvrées.
 
-Une indisponibilité de quelques heures empêche les préparateurs d'utiliser les scanners. Les départs de camions commencent à prendre du retard dès la deuxième heure.
+---
 
-Une interruption d'une journée peut entraîner :
-- Des retards de livraison
-- Des pénalités sur les contrats
-- Une perte de confiance des clients
+## 5. Contraintes budgétaires, opérationnelles et organisationnelles
 
-Le fonctionnement manuel sur papier est possible pendant une demi-journée au maximum.
+- Enveloppe budgétaire de référence :
+  - 40 000 € en investissement (CAPEX), hors temps de travail interne et hors financement spécifique de l'équipement physique du futur site de Rennes.
+  - 8 000 € par an en fonctionnement (OPEX).
+  - Approche retenue : Chiffrage construit au fil de l'eau, justifié par le risque couvert et l'apport métier, avec possibilité de présenter des variantes budgétaires si pertinent.
+- Fenêtre de maintenance stricte :
+  - Aucune interruption planifiée en semaine pendant les heures d'activité, ni durant toute la haute saison (novembre à janvier).
+  - Interventions planifiées autorisées uniquement le dimanche soir entre 20h00 et 04h00 le lundi, hors haute saison.
+- Capacité d'exploitation et après-projet :
+  - L'administrateur système de KerLogis étant seul, les solutions proposées doivent être simples, standards et accompagnées de procédures d'exploitation claires.
+  - La mission de KerSecure n'inclut pas la maintenance à long terme : une matrice des responsabilités précisera la répartition des tâches après la mission entre l'administrateur interne, le prestataire informatique actuel et d'éventuels intervenants spécialisés.
 
-Les services indispensables, particulièrement entre novembre et janvier, sont :
-- L'ERP Odoo
-- Les scanners et le Wi-Fi de l'entrepôt
-- Les échanges de fichiers avec les transporteurs
+---
 
-Le portail client est important, mais peut tolérer une courte indisponibilité.
+## 6. Périmètre validé : Maquette technique vs Recommandations
 
-### 4.4 Evolution de l'entreprise
+Afin de garantir des résultats concrets et mesurables en fin de semestre tout en maîtrisant les risques, le périmètre est réparti en deux parties complémentaires :
 
-L'ouverture du site de Rennes est prévue dans environ six mois.
+### 6.1. Périmètre démontré réellement dans la maquette
 
-Cette évolution doit être prise en compte dès la conception de l'infrastructure afin d'éviter de refaire le réseau sur le site de Rennes.
+| Domaine | Réalisations et validations attendues sur la maquette |
+| :--- | :--- |
+| **Virtualisation** | Déploiement de l'hyperviseur Proxmox, gestion de machines virtuelles et de snapshots (retour arrière < 15 min). |
+| **Services migrés** | Migration du serveur de fichiers en priorité (MVP), suivie de la démonstration d'Odoo sur jeux de données fictifs. |
+| **Sauvegarde & Restauration** | Sauvegarde automatisée incluant une copie isolée/immuable et tests de restauration chronométrés (RPO $\le$ 24h fichiers ; RPO < 1h / RTO < 2h Odoo). |
+| **Réseau & Sécurité** | Segmentation en VLANs (administration, serveurs, scanners/Wi-Fi, Wi-Fi invités), pare-feu filtrant et chiffrement de la liaison inter-sites Brest–Lorient. |
+| **Supervision & Logs** | Supervision en temps réel avec déclenchement d'alerte en moins de 5 minutes et centralisation des journaux (architecture prévue pour 12 mois). |
+| **Automatisation (DevCloud)** | Automatisation d'un déploiement/configuration (scripts / Ansible / pipeline CI/CD) intégrant le respect de la fenêtre dimanche 20h–04h. |
 
-Une augmentation de l'activité de 20 à 30 % est estimée sur les deux prochaines années. L'augmentation des employées concernera principalement le site de Rennes.
+### 6.2. Périmètre traité sous forme d'études, de plans d'action et de recommandations chiffrées
 
-Le financement de ce futur site n'est pas prévu dans le budget actuel.
+- Renouvellement matériel : Remplacement du serveur physique vieillissant et renouvellement des scanners Wi-Fi (intégration d'un mode hors-ligne).
+- Gestion des identités et des accès : Déploiement d'un annuaire centralisé (AD), suppression des comptes partagés et mise en œuvre de la MFA en production.
+- Protection des systèmes : Déploiement d'une solution antivirus / EDR sur les postes et serveurs, mise à niveau des systèmes hors support et politique d'application des correctifs critiques sous 30 jours.
+- Hébergement externe / Cloud public : Étude comparative objective (coûts, latence pour les scanners, dépendance Internet, localisation UE) justifiant le maintien sur site ou un scénario hybride.
+- Gouvernance et conformité : Désignation d'un référent sécurité / RGPD, rédaction de la politique de sécurité et des procédures d'incident, et complétude des dossiers Mutuelle Océane Assurances (échéance 1er mars 2027) et Distri Ouest SA (échéance 30 avril 2027).
 
-### 4.5 Hébergement et Cloud
-
-KerLogis n'est pas opposée à un hébergement externe ou à l'utilisation d'un Cloud public, sous certaines conditions :
-- Les choix doivent être justifiés et maîtrisés
-- Les coûts doivent rester raisonnables
-- L'entreprise ne souhaite pas dépendre d'un seul prestataire
-- Les scanners doivent continuer à fonctionner en cas de coupure internet
-- La liaison Internet de Lorient, moins fiable que celle de Brest, doit être prise en compte
-- La localisation et la confidentialité des données doivent être protégées, notamment pour les données clients et la géolocalisation des chauffeurs
-
-L'utilisation du Cloud devra donc être étudiée en tenant compte de la disponibilité, des coûts, de la sécurité et de la dépendance aux fournisseurs.
-
-### 4.6 Attentes et contraintes opérationnelles
-
-À la fin du semestre, KerLogis attend :
-- Une analyse claire des risques
-- Un plan d'action priorisé et chiffré
-- Une démonstration concrète des premières améliorations
-- Des éléments permettant de répondre au questionnaire de sécurité du client grand compte
-
-Plusieurs contraintes doivent être respectées :
-- Aucune coupure en semaine pendant les heures d'activité
-- Les interventions doivent être privilégiées la nuit ou le week-end
-- Un seul administrateur système est disponible et celui-ci est déjà très occupé
-- Le budget reste limité
-- Le calendrier du client grand compte peut évoluer
-
-## 5. Périmètre provisoire du projet
-
-Les axes de travail envisagés sont :
-
-| Domaine | Périmètre étudié |
-|---|---|
-| Supervision | Surveillance des serveurs, équipements et services critiques |
-| Journalisation | Centralisation des logs et suivi des incidents |
-| Automatisation | Déploiement et configuration automatisés avec Terraform et/ou Ansible |
-| CI/CD | Automatisation des tests et déploiements |
-| Cloud | Étude comparative des solutions d'hébergement public et de leurs coûts |
-| Évolutivité | Préparation de l'infrastructure à l'ouverture du site de Rennes |
-
-Les solutions techniques et le périmètre précis doivent rester à définir avec le Product Owner.
-
-## 6. Contraintes et points de vigilance
-
-Les principaux points de vigilance du projet sont :
-
-- Maintenir la disponibilité de l'ERP et des scanners
-- Prévoir un fonctionnement adapté aux coupures Internet
-- Garantir la fiabilité des sauvegardes et tester les restaurations
-- Limiter la complexité d'administration pour l'unique administrateur système
-- Respecter les contraintes de confidentialité et de localisation des données
-- Éviter une dépendance excessive à un fournisseur Cloud
-- Anticiper la croissance de l'entreprise et l'ouverture de Rennes
-- Respecter les horaires d'intervention autorisés
