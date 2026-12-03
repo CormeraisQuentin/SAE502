@@ -61,3 +61,21 @@ Auteur : **Quentin**
 - Réalisation du product backlog et du user-story mapping.
 - Réalisation de la "Définition of Done".
 - Mise à jour des tâches sur GitHub Projects
+
+## Séance 5 - 03/12/2026
+
+### Consolidation du cadrage et préparation des releases
+
+Auteur : Esteban
+
+#### Travaux réalisés
+
+- Mise à jour du Story Mapping afin de mieux structurer les besoins métier et les fonctionnalités du projet.
+- Révision du Product Backlog pour intégrer les nouvelles exigences et priorités de KerLogis.
+- Mise à jour de la documentation des parties prenantes.
+- Actualisation de l'analyse de la demande à la suite de l'étude des documents transmis par le client :
+  - Questionnaire de sécurité.
+  - Exigences de l'assureur.
+- Précision des objectifs de disponibilité et de reprise des services.
+- Élaboration d'un planning des releases afin de planifier les différentes étapes et livraisons du projet.
+- Mise à jour du suivi des tâches sur GitHub Projects.
