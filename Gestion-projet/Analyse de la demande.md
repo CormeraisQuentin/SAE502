@@ -3,7 +3,7 @@
 Projet : Analyse de risques, architecture cible et maquette d'infrastructure
 Entreprise : KerLogis (Sites de Brest, Lorient et futur site de Rennes)
 Équipe : Equipe KerSecure
-Version : 1.0 — Cadrage consolidé après échanges avec le PO et analyse des exigences externes
+Version : 1.0 - Cadrage consolidé après échanges avec le PO et analyse des exigences externes
 Date : 3 décembre 2026
 Statut : Document validé pour R0
 
