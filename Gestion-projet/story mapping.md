@@ -1,110 +1,93 @@
-# Story Mapping - KerSecure / KerLogis
+# Story Mapping – KerSecure / KerLogis
 
-## 1. Objectif du projet
-
-Analyser les risques de l'infrastructure informatique de KerLogis et concevoir une solution d'infrastructure modernisée, fiable, exploitable et sécurisée. Cette solution sera validée via une maquette fonctionnelle afin de garantir la continuité d'activité en haute saison, sécuriser les échanges inter-sites et préparer l'ouverture du site de Rennes.
-
-Notre équipe intervient en tant que prestataire pour étudier l'existant, mener l'analyse de risques (EBIOS RM), concevoir l'architecture cible, démontrer sa faisabilité technique sur un environnement de test (données fictives) et fournir un plan d'action chiffré. Le périmètre exclut la maintenance et l'exploitation à long terme : les livrables sont conçus pour être maintenus en autonomie par l'administrateur unique de KerLogis et son prestataire actuel.
-
-### 1.1. Priorités métier et contraintes communiquées par le Product Owner
-
-* **Continuité d'activité (SLA critiques) :**
-   Haute saison (novembre à janvier) : RTO <= 2 heures sur les services critiques (Odoo, scanners/Wi-Fi, échanges transporteurs, application de tournées).
-   Hors haute saison : RTO <= 4 heures (une demi-journée maximum en mode dégradé papier).
-   Perte de données maximale (RPO) : < 1 heure pour Odoo , <= 24 heures (sauvegarde de la veille) pour le serveur de fichiers bureautiques.
-* **Résilience opérationnelle :** Poursuite de l'activité des préparateurs (scanners/Odoo) en cas de coupure Internet et fiabilisation de la liaison inter-sites Brest–Lorient.
-* **Fenêtre de maintenance :** Aucune interruption planifiée en semaine ou en haute saison, interventions uniquement le dimanche soir entre 20h00 et 04h00 (hors haute saison).
-* **Conformité et réassurance :** Production d'éléments de preuve de sécurité et de maîtrise des risques pour le client grand compte et l'assureur.
-* **Evolutivité :** Préparation de l'intégration du futur site de Rennes.
-* **Contraintes budgétaires et humaines :** Enveloppe cible de 40 000 € en investissement (CAPEX) et 8 000 €/an en fonctionnement (OPEX), avec une architecture simple et documentée pour un administrateur système seul.
-
-### 1.2. Périmètre de la maquette vs Recommandations
-
-* **Démontré réellement dans la maquette :** Virtualisation (Proxmox) avec migration du serveur de fichiers puis d'Odoo, sauvegarde automatisée et test de restauration, segmentation réseau et pare-feu, supervision avec alertes, automatisation des déploiements (CI/CD / scripts).
-* **Traité sous forme d'étude et de recommandations chiffrées :** Renouvellement du serveur physique et des scanners, migration vers le cloud public, mise en place d'un annuaire centralisé (AD) et de la double authentification (MFA), matrice de responsabilités post-projet.
+**Prestataire :** KerSecure  
+**Client :** KerLogis (Sites de Brest, Lorient et futur site de Rennes)  
+**Objet :** Analyse des risques (EBIOS RM), modernisation de l'infrastructure, maquette technique et plan de mise en conformité  
 
 ---
 
-## 2. Parcours utilisateurs et activités principales
+## 1. Objectif et alignement avec les priorités de KerLogis
 
-Le Story Mapping est structuré autour des trois parcours utilisateurs de KerLogis, complétés par les exigences de gouvernance et de conformité de la direction. Les activités sont ordonnées chronologiquement de gauche à droite.
+Cette mission vise à analyser les risques informatiques de KerLogis, concevoir une architecture cible fiable et exploitable par un administrateur informatique seul, valider les briques critiques sur une maquette isolée (sur jeux de données fictifs) et livrer un plan d'action chiffré.
 
-### 2.1. Parcours 1 - Administrateur informatique : détecter, diagnostiquer et rétablir un incident
+### 1.1. Comment nos priorités répondent aux vôtres
 
-**Objectif :** Être alerté rapidement d'une panne, identifier sa cause et restaurer les services dans le respect des RTO/RPO exigés, en autonomie.
+| Priorité exprimée par KerLogis | Réponse dans notre démarche et notre backlog | Références |
+| :--- | :--- | :--- |
+| **Disponibilité d'Odoo et des scanners** | Architecture cible résiliente, segmentation réseau dédiée aux scanners Wi-Fi, supervision avec alerte en moins de 5 minutes et plan de reprise d'Odoo (RTO <= 2h, RPO <= 1h). | US-02, US-05, US-07, US-08 |
+| **Coupure Internet & liaison Brest–Lorient** | Étude des dépendances réseau, chiffrement et supervision de la liaison inter-sites Brest–Lorient, procédures de fonctionnement dégradé (mode local / papier) et resynchronisation. | US-03, US-05, US-08 |
+| **Préparation du futur site de Rennes** | Modèle d'architecture réseau segmentée et standardisée, reproductible par automatisation pour faciliter l'intégration future de Rennes. | US-02, US-09 |
+| Assureur & Client grand compte (NIS2) | Analyse EBIOS RM, preuves de sauvegarde isolée/immuable et rapports de tests chronométrés pour Mutuelle Océane Assurances (avant le 1er mars 2027) et Distri Ouest SA (avant le 30 avril 2027). | US-01, US-06, US-07, US-11 |
+| **Budget (40 000 € CAPEX / 8 000 € OPEX)** | Chiffrage construit au fil de l'eau dès la R1, priorisation des investissements par le risque couvert et respect strict de l'enveloppe annuelle. | US-02, US-12 |
+| **Administrateur seul & exploitation future** | Choix de solutions simples et documentées (Proxmox), automatisation des tâches répétitives dans la fenêtre autorisée (dimanche 20h–04h hors haute saison) et matrice des responsabilités (admin interne vs prestataire actuel). | US-04, US-09, US-12, US-13 |
 
-| Activité | User Stories |
-| :--- | :--- |
-| **Surveiller l'infrastructure** | **P0** – En tant qu'administrateur, je veux visualiser en temps réel l'état des services critiques (Odoo, fichiers, liaison Lorient, réseau) afin d'anticiper ou repérer immédiatement une indisponibilité. |
-| **Détecter un incident** | **P0** – En tant qu'administrateur, je veux recevoir une alerte automatique en moins de 5 minutes lorsqu'un service critique ou la liaison Brest–Lorient tombe afin de respecter le RTO de 2h. |
-| **Diagnostiquer la panne** | **P0** – En tant qu'administrateur, je veux accéder à des journaux centralisés et filtrés par segment réseau afin d'identifier rapidement l'origine d'un dysfonctionnement ou d'un blocage pare-feu. |
-| **Restaurer les fichiers** | **P0** – En tant qu'administrateur, je veux restaurer le serveur de fichiers à partir de la sauvegarde automatisée de la veille (RPO < 24h) en moins de 2 heures afin de rétablir l'accès aux documents bureautiques. |
-| **Restaurer Odoo** | **P0** – En tant qu'administrateur, je veux restaurer la base de données et le service Odoo avec moins d'une heure de perte de données (RPO < 1h) en moins de 2 heures (RTO < 2h) afin de reprendre l'activité logistique. |
-| **Vérifier et tracer** | **P1** – En tant qu'administrateur, je veux exécuter une procédure de contrôle post-restauration et consigner l'incident dans un registre afin de garantir l'intégrité des données et capitaliser sur la panne. |
+### 1.2. Contraintes opérationnelles et réglementaires intégrées
 
-### 2.2. Parcours 2 – Préparateur de commandes (Brest, Lorient, futur site Rennes) : préparer et expédier
+* **Continuité d'activité (SLA) :** RTO <= 2 heures en haute saison (novembre à janvier) ; RTO <= 4 heures hors haute saison (demi-journée max en mode dégradé papier, conforme à l'engagement de 4h ouvrées envers Distri Ouest).
+* **Protection des données (RPO) :** Perte maximale de 1 heure pour Odoo ; 24 heures (sauvegarde de la veille) pour le serveur de fichiers, avec au moins une copie isolée du réseau de production (hors ligne ou non modifiable).
+* **Fenêtre de maintenance :** Aucune coupure planifiée en semaine ou en haute saison ; interventions uniquement le dimanche soir entre 20h00 et 04h00 (hors haute saison).
+* **Conformité externe :**
+  * *Mutuelle Océane Assurances :* Attestation avant le 1er mars 2027 ; déclaration d'incident sous 48 heures.
+  * *Distri Ouest SA (NIS2) :* Questionnaire avant le 30 avril 2027 (objectif >= 80 % des exigences obligatoires) ; notification d'incident sous 24 heures ; conservation des journaux critiques pendant 12 mois.
 
-**Objectif :** Assurer la préparation des commandes sans interruption grâce à la disponibilité d'Odoo et des scanners, y compris en mode dégradé.
+### 1.3. Périmètre : Maquette vs Recommandations
 
-| Activité | User Stories |
-| :--- | :--- |
-| **Accéder à Odoo (local & Lorient)** | **P0** – En tant que préparateur (à Brest ou Lorient), je veux accéder de manière fluide et sécurisée à Odoo via une liaison inter-sites fiable afin de consulter mes bons de préparation sans latence. |
-| **Scanner les produits** | **P0** – En tant que préparateur, je veux utiliser mon scanner Wi-Fi sur un réseau dédié et isolé afin d'enregistrer les articles en temps réel sans interférence ni coupure. |
-| **Continuer hors ligne (coupure WAN)** | **P0** – En tant que préparateur, je veux pouvoir continuer à scanner et préparer les commandes en local en cas de coupure Internet afin de ne pas bloquer l'entrepôt pendant la haute saison. |
-| **Synchroniser après coupure** | **P0** – En tant que préparateur, je veux que les opérations enregistrées pendant une coupure soient resynchronisées (ou basculées via procédure papier/secours) sans perte ni doublon dès le retour du réseau. |
-| **Transmettre aux transporteurs** | **P1** – En tant que préparateur, je veux que les flux vers les transporteurs et l'application de tournées soient rétablis prioritairement après un incident afin d'éviter tout retard d'expédition. |
-
-### 2.3. Parcours 3 – Administrateur informatique : faire évoluer et maintenir l'infrastructure
-
-**Objectif :** Déployer des mises à jour, préparer l'arrivée du site de Rennes et piloter la sécurité sans risquer d'interrompre la production.
-
-| Activité | User Stories |
-| :--- | :--- |
-| **Tester avant mise en prod** | **P0** – En tant qu'administrateur, je veux cloner une machine virtuelle sur Proxmox afin de valider une mise à jour ou une règle de pare-feu en environnement isolé avant de toucher à la production. |
-| **Déployer sans interruption** | **P0** – En tant qu'administrateur, je veux déployer automatiquement les configurations via des scripts/pipelines simples exclusivement sur la fenêtre autorisée (dimanche 20h–04h, hors haute saison) afin d'éviter toute erreur humaine et tout arrêt en journée. |
-| **Revenir en arrière (Rollback)** | **P0** – En tant qu'administrateur, je veux pouvoir restaurer un snapshot Proxmox en moins de 15 minutes en cas d'échec d'une mise à jour afin de garantir la reprise avant l'ouverture de l'entrepôt à 4h. |
-| **Intégrer le site de Rennes** | **P0** – En tant qu'administrateur, je veux disposer d'une architecture réseau segmentée et d'un modèle de déploiement standardisé afin d'intégrer facilement le futur site de Rennes dans le budget cible (40k€ CAPEX / 8k€ OPEX). |
-| **Exploiter en autonomie** | **P0** – En tant qu'administrateur seul, je veux disposer de procédures d'exploitation pas-à-pas et d'une répartition claire des rôles (admin interne vs prestataire actuel) afin de maintenir l'infrastructure sans dépendance critique. |
-| **Rassurer clients et assureur** | **P0** – En tant que direction de KerLogis, je veux disposer d'une analyse de risques EBIOS RM formalisée et d'un plan d'amélioration chiffré afin de prouver notre niveau de sécurité au client grand compte et à l'assureur. |
+* **Démontré réellement dans la maquette (données fictives) :** Virtualisation sous Proxmox, migration du serveur de fichiers (MVP) puis d'Odoo, sauvegarde automatisée avec copie isolée et test de restauration chronométré, segmentation réseau (incluant Wi-Fi invités) et pare-feu, chiffrement inter-sites, supervision avec alertes (< 5 min) et journalisation, automatisation d'un déploiement/configuration.
+* **Traité sous forme d'études et recommandations chiffrées :** Renouvellement du serveur physique et des scanners, déploiement de la double authentification (MFA), annuaire centralisé (AD), solution antivirus/EDR, politique de correctifs sous 30 jours, étude Cloud public, organisation de la gouvernance (référent sécurité/RGPD) et répartition des responsabilités post-mission.
 
 ---
 
-## 3. Découpage incrémental par Releases (Lissage R0 à R4)
+## 2. Parcours utilisateurs et découpage par Releases
 
-Pour éviter tout effet tunnel en fin de projet, l'analyse de risques (EBIOS RM) précède et oriente la conception de l'architecture cible. Le chiffrage budgétaire (CAPEX/OPEX) et la documentation d'exploitation sont construits au fil de l'eau dès la R1.
+Le Story Mapping s'organise autour des trois parcours utilisateurs de KerLogis. Chaque parcours se lit horizontalement selon l'ordre logique des activités, et verticalement selon les releases R1 à R4 (la phase R0 étant dédiée au cadrage initial).
 
-### R0 – Cadrage et alignement métier
-* **Objectif :** Valider les parcours utilisateurs, les SLA (RTO/RPO), le périmètre maquette/recommandations et récupérer l'inventaire/schéma réseau existant.
-* **Livrables :** Story Mapping v2, Product Backlog priorisé avec critères d'acceptation chiffrés, planning lissé R1–R4.
+### 2.1. Parcours 1 — Administrateur informatique : détecter, diagnostiquer et rétablir un incident
 
-### R1 – Analyse de risques (EBIOS RM) & Socle d'infrastructure (MVP)
-* **Objectif :** Identifier les scénarios de risques majeurs pour dimensionner l'architecture cible, monter le socle Proxmox segmenté et démontrer la sauvegarde/restauration sur un premier service.
-* **Contenu technique & méthodologique :**
-  * Réalisation des ateliers EBIOS RM (socle, sources de risques, scénarios stratégiques et opérationnels) $\rightarrow$ **définition de l'architecture cible validée par les risques**.
-  * Déploiement de l'hyperviseur Proxmox et segmentation réseau (VLANs serveurs, scanners/Wi-Fi, administration, inter-sites Brest–Lorient) avec pare-feu.
-  * **Migration du serveur de fichiers** (données fictives) + automatisation de la sauvegarde quotidienne et test de restauration validant le **RPO < 24h**.
-  * *Fil de l'eau :* Amorçage du tableau budgétaire (coûts socle virtualisation et réseau) et rédaction des premières fiches d'exploitation admin.
+**Objectif :** Être alerté rapidement d'une panne, identifier sa cause et restaurer les services dans les délais exigés par KerLogis, en autonomie.
 
-### R2 – Haute disponibilité des services critiques (Odoo) & Supervision
-* **Objectif :** Sécuriser le service le plus critique (Odoo), garantir la continuité des scanners/liaison Lorient et mettre en place la détection d'incidents.
-* **Contenu technique & méthodologique :**
-  * Ateliers EBIOS RM (traitement du risque et mesures de sécurité) $\rightarrow$ **dossier de preuves pour l'assureur et le client grand compte**.
-  * **Migration d'Odoo** sur la maquette (données fictives) avec sauvegarde incrémentale/horaire et test de restauration validant le **RPO < 1h et RTO < 2h**.
-  * Simulation de coupure réseau (liaison Lorient / accès Internet scanners) et validation des mécanismes de résilience / mode dégradé.
-  * Déploiement de la supervision et des alertes (détection < 5 min sur Odoo, fichiers, réseau).
-  * *Fil de l'eau :* Mise à jour du chiffrage CAPEX/OPEX (sauvegarde, supervision, liens WAN) et documentation des procédures de reprise après incident.
+| Release | Surveiller et détecter une panne | Diagnostiquer l'incident | Rétablir les fichiers (MVP) | Rétablir Odoo (critique) | Vérifier, tracer et notifier |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **R1 — Risques & Architecture** | Identifier les services critiques à surveiller (Odoo, fichiers, liaison Lorient) dans l'architecture cible (US-01, US-02). | Définir l'architecture de collecte des journaux et les segments réseau à auditer (US-02). | Définir la stratégie de sauvegarde quotidienne et de copie isolée pour les fichiers (US-02). | Définir la stratégie de sauvegarde/reprise d'Odoo (RPO <= 1h / RTO <= 2h) (US-02). | Recenser les obligations de notification d'incident (24h Distri Ouest / 48h assureur) (US-01). |
+| **R2 — Socle & Fichiers (MVP)** | Vérifier la disponibilité réseau des VLANs et de l'hyperviseur Proxmox (US-04, US-05). | Activer les journaux du pare-feu pour contrôler les flux autorisés et bloqués (US-05). | P0 — Restaurer le serveur de fichiers pilote (RPO <= 24h) en moins de 2h après panne simulée (US-06). | (Préparé en R1, mis en œuvre en R3) | Rédiger la fiche de test de restauration des fichiers (durée, intégrité) (US-06). |
+| **R3 — Odoo & Supervision** | P0 — Visualiser l'état des services et recevoir une alerte en < 5 min en cas de panne (US-08). | P0 — Consulter les journaux centralisés (rétention cible 12 mois) pour identifier la panne (US-08). | (Validé en R2) | P0 — Restaurer Odoo (données fictives) avec RPO <= 1h et RTO <= 2h (US-07). | Contrôler l'intégrité des données Odoo restaurées et consigner le test (US-07, US-08). |
+| **R4 — Recette & Conformité** | Valider l'alerte de bout en bout lors de la recette globale (US-13). | Vérifier la traçabilité des événements de test pour le dossier d'audit (US-11). | Intégrer le rapport de restauration fichiers dans le dossier assureur (US-11). | Intégrer le rapport de restauration Odoo dans le dossier assureur/client (US-11). | P0 — Livrer la procédure écrite de gestion d'incident (rôles, contacts, délais 24h/48h) (US-11). |
 
-### R3 – Automatisation des déploiements, Études d'extension & Pré-bilan budgétaire
-* **Objectif :** Automatiser l'administration pour soulager l'administrateur unique, intégrer l'architecture du futur site de Rennes et finaliser les études hors-maquette.
-* **Contenu technique & méthodologique :**
-  * Mise en place des scripts/pipelines d'automatisation (déploiement reproductible, snapshots pré-maintenance, respect de la fenêtre dimanche 20h–04h).
-  * Intégration logique du **site de Rennes** dans l'architecture cible et les règles de pare-feu.
-  * Réalisation des études et recommandations : renouvellement matériel/scanners, étude comparative Cloud public, opportunité AD/MFA.
-  * *Fil de l'eau :* Finalisation du budget complet (respect des **40 000 € CAPEX / 8 000 € OPEX**) et rédaction de la matrice RACI (Admin KerLogis vs Prestataire actuel).
+---
 
-### R4 – Recette globale, Mesure des limites et Soutenance finale
-* **Objectif :** Valider l'ensemble des scénarios de bout en bout (pannes, restaurations, déploiements), documenter les risques résiduels et livrer le dossier complet à KerLogis.
-* **Contenu technique & méthodologique :**
-  * Campagne de tests de bout en bout avec mesures chronométrées des RTO/RPO réels de la maquette.
-  * Formalisation des risques résiduels et des limites de la maquette (ce qui diffère de la production).
-  * Livraison du dossier d'architecture, du manuel d'exploitation pour l'administrateur seul et du plan d'action priorisé sur 12–24 mois.
+### 2.2. Parcours 2 — Préparateur de commandes (Brest, Lorient, futur site Rennes) : préparer et expédier
+
+**Objectif :** Poursuivre la préparation et l'expédition des commandes sans interruption évitable, y compris en cas de coupure réseau ou Internet.
+
+| Release | Accéder à Odoo (Brest & Lorient) | Utiliser les scanners Wi-Fi | Continuer en cas de coupure Internet | Reprendre après coupure | Rétablir les flux transporteurs |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **R1 — Risques & Architecture** | Étudier la fiabilisation et le chiffrement de la liaison Brest–Lorient dans l'architecture cible (US-02). | Prévoir l'isolation du réseau scanners Wi-Fi vis-à-vis de la production et du Wi-Fi invités (US-02). | P0 — Définir le mode dégradé (< 2h haute saison / < 4h mode papier hors saison) (US-03). | P0 — Définir la procédure de resynchronisation / contrôle de ressaisie sans doublon (US-03). | Recenser les dépendances des échanges transporteurs et de l'application de tournées (US-03). |
+| **R2 — Socle & Fichiers (MVP)** | Simuler la segmentation inter-sites Brest–Lorient et vérifier le filtrage des flux (US-05). | P0 — Isoler le VLAN scanners/Wi-Fi sur la maquette et bloquer les accès non autorisés (US-05). | (Procédure définie en R1) | (Procédure définie en R1) | (Priorisé en R1) |
+| **R3 — Odoo & Supervision** | P0 — Accéder à Odoo (données fictives) via la maquette segmentée et superviser le lien Lorient (US-07, US-08). | Vérifier la communication entre le segment scanners et le serveur Odoo (US-07). | Simuler une coupure réseau/WAN sur la maquette et valider l'application du mode dégradé (US-07, US-08). | Vérifier la reprise des flux et l'intégrité des commandes après rétablissement réseau (US-07). | P1 — Intégrer les flux transporteurs dans l'ordre de priorité de reprise (US-07). |
+| **R4 — Recette & Conformité** | Documenter les limites de la simulation inter-sites par rapport à la production (US-13). | Chiffrer le renouvellement des scanners compatibles mode hors-ligne dans le plan d'action (US-12). | Intégrer le plan de continuité documenté dans la réponse NIS2 Distri Ouest (US-11). | Formaliser la fiche réflexe de reprise pour les équipes logistiques (US-13). | Intégrer l'engagement de reprise sous 4h ouvrées dans le dossier client (US-11). |
+
+---
+
+### 2.3. Parcours 3 — Administrateur informatique & Direction : faire évoluer, sécuriser et piloter
+
+**Objectif :** Faire évoluer l'infrastructure sans risque d'interruption, préparer le site de Rennes et répondre aux exigences de sécurité et de budget.
+
+| Release | Tester et déployer une modification | Revenir en arrière (Rollback) | Préparer le site de Rennes | Répondre à l'assureur et au client | Exploiter en autonomie et piloter le budget |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **R1 — Risques & Architecture** | Intégrer la contrainte de fenêtre de maintenance (dimanche 20h–04h, hors haute saison) (US-02). | Prévoir les mécanismes de snapshots avant toute intervention critique (US-02). | P0 — Concevoir un modèle d'architecture reproductible pour intégrer Rennes (US-02). | P0 — Mener l'analyse EBIOS RM et identifier les écarts face aux exigences assureur/NIS2 (US-01). | Amorcer le chiffrage budgétaire (40k€ CAPEX / 8k€ OPEX) et identifier les acteurs (US-02). |
+| **R2 — Socle & Fichiers (MVP)** | P0 — Déployer Proxmox et cloner une VM de test isolée pour valider les changements (US-04). | Valider la création et la restauration manuelle d'un snapshot sous Proxmox (US-04). | Appliquer des règles de nommage et de segmentation standardisées sur la maquette (US-05). | Mettre à jour le tableau de conformité avec les preuves réseau et sauvegarde fichiers (US-05, US-06). | Rédiger les premières procédures d'exploitation simple pour l'administrateur seul (US-04, US-06). |
+| **R3 — Odoo & Supervision** | P1 — Automatiser le déploiement/configuration (scripts/CI-CD) sur le créneau dimanche 20h–04h (US-09). | P1 — Automatiser le snapshot pré-déploiement et valider un retour arrière en < 15 min (US-09). | Évaluer l'option Cloud public vs hébergement interne pour l'extension multi-sites (US-10). | Préparer les preuves techniques d'Odoo et de supervision pour l'audit (US-07, US-08). | Actualiser le budget avec les solutions de supervision, sauvegarde et automatisation (US-08, US-09). |
+| **R4 — Recette & Conformité** | Documenter les scripts d'automatisation et leurs conditions d'exécution (US-13). | Intégrer la procédure de retour arrière dans le manuel d'exploitation (US-13). | Livrer la feuille de route d'intégration technique et budgétaire de Rennes (US-12). | P0 — Remettre le dossier complet Assureur (1er mars 2027) et Distri Ouest (30 avril 2027) (US-11). | P0 — Livrer le budget final (40k€/8k€), la matrice des responsabilités et le manuel admin *(US-12, US-13)*. |
+
+---
+
+## 3. Synthèse du calendrier des Releases (R0 à R4)
+
+Le découpage respecte l'ordre logique du projet : l'analyse EBIOS RM oriente l'architecture dès R1, la maquette se construit progressivement de R2 à R3 (en commençant par le serveur de fichiers comme MVP, suivi d'Odoo), et le budget comme la conformité sont alimentés au fil de l'eau pour éviter toute surcharge en R4.
+
+| Release | Période | Thème principal | User Stories associées | Livrables clés et critères de sortie |
+| :--- | :--- | :--- | :--- | :--- |
+| **R0** | S1–S2 | Cadrage et alignement | *(CAD-01 à CAD-03)* | Story Mapping, Product Backlog chiffré, récupération schéma réseau et inventaire existant. |
+| **R1** | S3–S4 | Risques et architecture cible | US-01, US-02, US-03 | Analyse EBIOS RM, architecture cible justifiée (Brest–Lorient, Rennes), modes dégradés et amorçage du budget. |
+| **R2** | S5–S6 | Socle technique (MVP) | US-04, US-05, US-06 | Proxmox opérationnel, segmentation VLAN/pare-feu, sauvegarde isolée et restauration testée du serveur de fichiers (RPO <= 24h, RTO <= 2h). |
+| **R3** | S7–S8 | Odoo, supervision et automatisation | US-07, US-08, US-09, US-10 | Restauration Odoo sur données fictives (RPO <= 1h / RTO <= 2h), alertes (< 5 min), automatisation (fenêtre dim. 20h–04h, rollback < 15 min) et étude Cloud. |
+| **R4** | S9–S10 | Recette, conformité et plan d'action | US-11, US-12, US-13 | Recette globale chronométrée, limites de la maquette, dossier Assureur (1er mars 2027) et Distri Ouest (30 avril 2027), budget final (k€/8k€), matrice des responsabilités et manuel d'exploitation. |
