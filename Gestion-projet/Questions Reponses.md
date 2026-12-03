@@ -199,7 +199,7 @@ Le PO a indiqué qu'il transmettrait notre demande à l'administrateur et nous a
 
 ---
 
-#6. Documents complémentaires transmis par le PO
+# 6. Documents complémentaires transmis par le PO
 
 Le PO a également transmis trois catégories de documents à exploiter dans le cadre du projet :
 
