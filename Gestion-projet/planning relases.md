@@ -28,7 +28,7 @@ Le planning prend en compte :
 
 ## 3. Détail des Releases
 
-### R0 — Cadrage et compréhension du besoin
+### R0 - Cadrage et compréhension du besoin
 
 Séances : S1 à S2
 
@@ -54,7 +54,7 @@ Livrables :
 
 ---
 
-### R1 — Analyse des risques et conception de l'architecture cible
+### R1 - Analyse des risques et conception de l'architecture cible
 
 Séances : S3 à S4
 
@@ -82,7 +82,7 @@ Livrables :
 
 ---
 
-### R2 — Réalisation du socle technique et sauvegarde du serveur de fichiers
+### R2 - Réalisation du socle technique et sauvegarde du serveur de fichiers
 
 Séances : S5 à S6
 
@@ -112,7 +112,7 @@ Livrables :
 
 ---
 
-### R3 — Résilience d'Odoo, supervision et automatisation
+### R3 - Résilience d'Odoo, supervision et automatisation
 
 Séances : S7 à S8
 
@@ -144,7 +144,7 @@ Livrables :
 
 ---
 
-### R4 — Recette globale, conformité et restitution finale
+### R4 - Recette globale, conformité et restitution finale
 
 Séances : S9 à S10
 
