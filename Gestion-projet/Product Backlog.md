@@ -46,7 +46,7 @@ Le projet vise à :
 
 ## 4. User Stories ordonnées par Release (R1 à R4)
 
-### R1 — Analyse des risques (EBIOS RM) & Conception de l'architecture cible (S3–S4)
+### R1 - Analyse des risques (EBIOS RM) & Conception de l'architecture cible (S3–S4)
 
 **Objectif :** Mener l'analyse de risques avant de figer l'architecture afin que chaque choix technique soit dicté par les menaces réelles, les contraintes métier et les exigences de conformité.
 
